@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 9: Maquinas herramienta y economia del mecanizado
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\geometry{margin=2.2cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\newcommand{\Tc}{T_{c}}
+\newcommand{\Tm}{T_{m}}
+\newcommand{\Th}{T_{h}}
+\newcommand{\Tt}{T_{t}}
+\newcommand{\np}{n_{p}}
+\newcommand{\Cc}{C_{c}}
+\newcommand{\Czero}{C_{0}}
+\newcommand{\Ct}{C_{t}}
+
+% Cajas del formulario, siguiendo el estilo del documento de referencia.
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\newtcolorbox{formu}[1][]{enhanced,
+  colback=yellow!12,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+
+\titleformat{\section}{\Large\bfseries\color{azulprin}}{\thesection.}{0.6em}{}[\color{azulprin}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{azulprin}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rojoprin}}{\thesubsubsection}{0.6em}{}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 9: Economia del
+mecanizado}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\section{Idea general de la economia del mecanizado}
+La economia del mecanizado estudia como seleccionar la maquina herramienta, la
+herramienta de corte y las condiciones de trabajo para obtener una produccion
+eficiente. Las decisiones principales comprenden el montaje de la herramienta,
+la seleccion del fluido de corte, la velocidad de corte, el avance y la
+profundidad de corte.
+
+Los dos objetivos que se analizan son:
+\begin{itemize}
+	\item \textbf{Minimizar el tiempo de produccion por pieza:} permite fabricar
+	      la mayor cantidad de piezas por unidad de tiempo.
+	\item \textbf{Minimizar el costo de produccion por pieza:} busca que la
+	      operacion sea economicamente rentable.
+\end{itemize}
+
+\textbf{Tiempo de produccion por pieza:} tiempo promedio empleado para producir
+una pieza.\\
+\textbf{Costo de produccion:} costo promedio de realizar una operacion de
+mecanizado en una pieza mediante una maquina herramienta.
+
+En un proceso con varias operaciones, la pieza puede pasar de una maquina a otra
+y almacenarse entre operaciones. Por ello, el tiempo de almacenamiento y
+manipulacion tambien debe considerarse al organizar la produccion.
+
+\section{Seleccion del avance y de la profundidad de corte}
+
+\subsection{Profundidad de corte}
+La profundidad de corte se determina principalmente por la geometria de la pieza
+y por la secuencia de mecanizado. Es comun realizar varias pasadas de
+\textbf{desbaste} y terminar con una operacion de \textbf{acabado}.
+
+En el desbaste, la profundidad admisible depende de:
+\begin{itemize}
+	\item Potencia disponible de la maquina herramienta.
+	\item Resistencia de la herramienta de corte.
+	\item Rigidez de la instalacion.
+\end{itemize}
+
+\subsection{Avance}
+El avance es la distancia que recorre la herramienta con respecto a la pieza por
+carrera o por revolucion de la pieza. Su seleccion debe equilibrar
+productividad, acabado y desgaste:
+\begin{itemize}
+	\item Debe proporcionar un acabado superficial aceptable.
+	\item Influye en la temperatura de la herramienta y en su vida util.
+	\item Un mayor avance suele elevar la produccion, pero tambien incrementa las
+	      fuerzas sobre la herramienta.
+\end{itemize}
+
+La herramienta tambien condiciona el avance: materiales de herramienta mas duros
+pueden fracturarse con mayor facilidad que los aceros de alta velocidad,
+mientras que estos ultimos toleran avances mayores debido a su tenacidad.
+
+\section{Seleccion de la velocidad de corte}
+La velocidad de corte se selecciona buscando el mejor aprovechamiento de la
+herramienta.
+\begin{enumerate}
+	\item Velocidad que permite el \textbf{tiempo minimo de produccion} o maxima
+	      tasa de produccion.
+	\item Velocidad que permite el \textbf{costo minimo de produccion} por pieza.
+\end{enumerate}
+
+Estos criterios no conducen necesariamente a la misma velocidad: la velocidad
+para minimizar el tiempo suele ser mayor que la velocidad economica que minimiza
+el costo.
+
+\subsection{Tiempo del ciclo de produccion por pieza}
+El tiempo total por pieza considera tres componentes:
+\begin{itemize}
+	\item $T_h$: tiempo no productivo de manejo de la pieza; incluye montar y
+	      desmontar la pieza y regresar la herramienta al inicio del corte.
+	\item $T_m$: tiempo efectivo de mecanizado de una pieza.
+	\item $T_t$: tiempo requerido para cambiar la herramienta gastada.
+	\item $n_p$: numero de piezas mecanizadas durante la vida util de una
+	      herramienta.
+\end{itemize}
+
+Por tanto, el tiempo de cambio de herramienta se distribuye entre las piezas
+producidas con ella:
+\begin{equation}
+	\boxed{T_c=T_h+T_m+\frac{T_t}{n_p}}
+\end{equation}
+
+\subsection{Tiempo de mecanizado}
+Para una operacion determinada, el tiempo de mecanizado puede expresarse como:
+\begin{equation}
+	T_m=\frac{K}{v}
+\end{equation}
+Donde $v$ es la velocidad de corte y $K$ es una constante que depende de la
+operacion.
+
+En el torneado, para una longitud mecanizada $L$, diametro de la pieza $D$ y
+avance $f$:
+\begin{equation}
+	\boxed{T_m=\frac{\pi D L}{v f}}
+\end{equation}
+
+\subsection{Numero de piezas por vida de herramienta}
+El numero de piezas producidas antes de cambiar la herramienta es:
+\begin{equation}
+	\boxed{n_p=\frac{T}{T_m}}
+\end{equation}
+Donde $T$ es la vida util de la herramienta, normalmente expresada en minutos
+por herramienta. Usando la relacion de vida de herramienta empleada en las
+diapositivas, $T=(C/v)^{1/n}$, se obtiene para el torneado:
+\begin{equation}
+	\boxed{n_p=\frac{fC^{1/n}}{\pi D L\,v^{(1/n)-1}}}
+\end{equation}
+
+\subsection{Velocidad para tiempo minimo de produccion}
+Al sustituir las expresiones anteriores en el tiempo de ciclo y buscar su minimo, se obtiene la velocidad de corte para la maxima tasa de produccion:
+\begin{equation}
+	\boxed{v_{\max}=\frac{C}{\left[\left(\frac{1}{n}-1\right)T_t\right]^n}}
+\end{equation}
+La vida de herramienta correspondiente a esta condicion es:
+\begin{equation}
+	\boxed{T_{\max}=\left(\frac{1}{n}-1\right)T_t}
+\end{equation}
+En esta notacion, $T_{\max}$ representa la vida de herramienta asociada a la condicion de maxima produccion indicada en la presentacion.
+
+\section{Costo de produccion por pieza}
+Para que el mecanizado sea rentable, se busca mantener el costo por pieza lo mas
+bajo posible. La presentacion separa los costos en los siguientes componentes:
+
+\begin{enumerate}
+	\item \textbf{Costo del manejo de la pieza:} costo del tiempo que el
+	      operario dedica a cargar y descargar la pieza.
+	      \[
+		      C_{\text{manejo}}=C_0T_h
+	      \]
+	\item \textbf{Costo del tiempo de mecanizado:} costo del tiempo durante el
+	      cual la herramienta realiza el corte.
+	      \[
+		      C_{\text{mecanizado}}=C_0T_m
+	      \]
+	\item \textbf{Costo del cambio de herramienta:} el tiempo de cambio se distribuye entre las piezas producidas con la herramienta.
+	      \[
+		      C_{\text{cambio}}=\frac{C_0T_t}{n_p}
+	      \]
+	\item \textbf{Costo de la herramienta:} costo de la herramienta o del borde de corte distribuido entre las piezas mecanizadas.
+	      \[
+		      C_{\text{herramienta}}=\frac{C_t}{n_p}
+	      \]
+\end{enumerate}
+
+Por tanto, el costo total por pieza es:
+\begin{equation}
+	\boxed{C_c=C_0T_h+C_0T_m+\frac{C_0T_t}{n_p}+\frac{C_t}{n_p}}
+\end{equation}
+
+\subsection{Costo de herramientas reafilables}
+Cuando la herramienta puede reafilarse, su costo por vida de herramienta incluye
+el precio de compra y el costo de afilado:
+\begin{equation}
+	\boxed{C_t=\frac{P_t}{n_g}+T_gC_g}
+\end{equation}
+Donde:
+\begin{itemize}
+	\item $P_t$: precio de compra de la herramienta.
+	\item $n_g$: numero de vidas o usos obtenidos de la herramienta mediante reafilados. La presentacion indica aproximadamente de 5 a 10 para desbaste y de 10 a 20 para acabado.
+	\item $T_g$: tiempo necesario para afilar o reafilar la herramienta por vida.
+	\item $C_g$: tasa de costo del afilado.
+\end{itemize}
+
+\subsection{Velocidad para costo minimo}
+Al reemplazar el tiempo de mecanizado y el numero de piezas por vida de
+herramienta en la ecuacion del costo, y minimizar respecto a la velocidad, se
+obtiene:
+\begin{equation}
+	\boxed{v_{\min}=C\left[\frac{n}{1-n}\,\frac{C_0}{C_0T_t+C_t}\right]^n}
+\end{equation}
+La vida de herramienta correspondiente al costo minimo es:
+\begin{equation}
+	\boxed{T_{\min}=\frac{n}{1-n}\left(\frac{C_0T_t+C_t}{C_0}\right)}
+\end{equation}
+
+\textbf{Interpretacion:} al aumentar la velocidad de corte disminuye el tiempo de mecanizado por pieza, pero aumenta el desgaste de la herramienta y la frecuencia de sus cambios. Por ello existe una velocidad economica que equilibra ambos efectos.
+
+\section{Como interpretar las graficas de tiempo y costo}
+
+\subsection{Efecto de la velocidad de corte sobre el tiempo}
+Las curvas de la presentacion muestran que:
+\begin{itemize}
+	\item El tiempo de corte por pieza disminuye cuando aumenta la velocidad de
+	      corte.
+	\item El tiempo de manejo de la pieza se mantiene aproximadamente constante.
+	\item A velocidades elevadas aumenta el tiempo atribuible a los cambios de
+	      herramienta, porque su vida util disminuye.
+	\item La suma de estos componentes presenta un minimo: corresponde a la velocidad de maxima produccion, $v_{\max}$.
+\end{itemize}
+
+\subsection{Efecto de la velocidad de corte sobre el costo}
+\begin{itemize}
+	\item El costo del manejo de la pieza es aproximadamente constante respecto
+	      a la velocidad.
+	\item El costo asociado al tiempo de maquina o de corte disminuye al
+	      aumentar la velocidad, pues se producen mas piezas por unidad de tiempo.
+	\item El costo de herramienta aumenta con la velocidad debido al mayor
+	      desgaste y consumo de herramientas.
+	\item El costo total por pieza tiene un minimo en la velocidad economica,
+	      $v_{\min}$.
+\end{itemize}
+
+La presentacion tambien distingue la condicion de costo minimo, la de maxima utilidad o retorno por unidad de tiempo y la de minimo tiempo de produccion. Son criterios distintos y no deben confundirse.
+
+\section{Productividad y eficiencia del mecanizado}
+La velocidad de corte, el avance y la profundidad de corte determinan la
+eficiencia del proceso. Sin embargo, la presentacion destaca que el aumento de
+la velocidad de corte tiene un efecto mas fuerte sobre la reduccion de la vida
+util de la herramienta que los otros parametros.
+
+Por ello, como criterio general:
+\begin{enumerate}
+	\item Optimizar primero la profundidad de corte, siempre que la geometria y
+	      el sobrematerial disponible lo permitan.
+	\item Aumentar el avance para elevar la productividad, controlando las fuerzas
+	      de corte y el acabado.
+	\item Ajustar la velocidad de corte despues, porque un aumento excesivo puede acelerar el desgaste de la herramienta.
+\end{enumerate}
+
+En algunas piezas fundidas o forjadas el sobrematerial es reducido, por lo que
+no siempre es posible aumentar la profundidad de corte. En esos casos, elevar el
+avance puede ser una alternativa para aumentar la productividad sin afectar
+significativamente la vida de la herramienta.
+
+\subsection{Tiempo real de corte en un turno}
+La presentacion propone el siguiente ejemplo de aprovechamiento del tiempo:
+\begin{itemize}
+	\item El 60\% del turno corresponde a tiempo planificado de produccion; el
+	      40\% restante comprende otros tiempos, como paradas no programadas y pausas.
+	\item Del tiempo planificado, aproximadamente el 50\% corresponde al
+	      mecanizado; el resto se distribuye entre ajustes, cambios de pieza,
+	      otras
+	      actividades y averias.
+	\item Del tiempo de mecanizado, el 80\% se utiliza en corte efectivo; el 20\%
+	      restante corresponde a cambios de herramienta y desplazamientos sin corte.
+\end{itemize}
+
+Por tanto, la fraccion del tiempo total de disponibilidad dedicada al corte
+efectivo es:
+\begin{equation}
+	\boxed{0.60\times0.50\times0.80=0.24=24\%}
+\end{equation}
+Esto significa que, en el ejemplo de la presentacion, solo el 24\% del tiempo
+total del turno se emplea efectivamente en cortar material. Por ello, se
+recomienda enfocar los esfuerzos en remover la mayor cantidad de material por
+unidad de tiempo y aumentar el numero de piezas fabricadas.
+
+\subsection{Costos fijos y variables}
+Segun la grafica final:
+\begin{itemize}
+	\item Los \textbf{costos fijos} se mantienen aproximadamente constantes al variar la velocidad de corte.
+	\item El \textbf{costo de maquina} por pieza disminuye al aumentar la
+	      velocidad, porque el costo horario se reparte entre mas piezas.
+	\item Los \textbf{costos de herramienta} aumentan con la velocidad, debido al
+	      desgaste y a la necesidad de cambiar la herramienta con mayor
+	      frecuencia.
+	\item La cantidad de \textbf{piezas por hora} aumenta hasta cierto punto; luego puede disminuir por el desgaste acelerado y las paradas para cambiar herramientas.
+\end{itemize}
+
+La zona entre la velocidad economica y la velocidad de maxima produccion puede
+representar un intervalo de alta eficiencia. La eleccion concreta depende de si
+se prioriza el costo por pieza o la cantidad producida por unidad de tiempo.
+
+
+\section{Puntos clave que conviene memorizar}
+\begin{itemize}
+	\item Mayor avance suele significar mayor produccion, pero tambien mayores
+	      fuerzas de corte.
+	\item La profundidad de corte depende de la geometria, la potencia disponible,
+	      la resistencia de la herramienta y la rigidez del montaje.
+	\item La velocidad de corte afecta fuertemente la vida util de la herramienta.
+	\item $v_{\max}$ busca minimizar el tiempo por pieza; $v_{\min}$ busca
+	      minimizar el costo por pieza.
+	\item Al aumentar la velocidad, baja el costo de maquina por pieza, pero sube el costo asociado a la herramienta.
+\end{itemize}
+
+\end{document}

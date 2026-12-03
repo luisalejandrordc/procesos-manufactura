@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 11: Procesos de chapa
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=2.15cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\definecolor{azulclaro}{RGB}{235,242,251}
+
+\titleformat{\section}{\Large\bfseries\color{azulprin}}{\thesection.}{0.6em}{}[\color{azulprin}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{azulprin}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rojoprin}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Procesos de Manufactura}
+\fancyhead[R]{\small Semana 11 -- Procesos de chapa}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Cajas de estudio y formulario
+\newtcolorbox{formu}[1][]{enhanced,breakable,
+  colback=yellow!12,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{defi}[1][]{enhanced,breakable,
+  colback=blue!4,colframe=azulprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,breakable,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\ud}[1]{\,\mathrm{#1}}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 11: Procesos de
+chapa}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{defi}[Idea central]
+	El \textbf{estampado de chapa} comprende operaciones que transforman una chapa plana en una pieza de geometría propia, plana o hueca, \textbf{sin producir virutas}. Las operaciones principales se agrupan en corte, doblado y curvado, y embutido.
+\end{defi}
+
+% =====================================================================
+\section{Estampado de chapa}
+% =====================================================================
+
+El estampado es un conjunto de operaciones en las que una chapa plana se somete a una o más transformaciones mediante herramientas adecuadas. Su objetivo es obtener piezas con una geometría definida sin recurrir al arranque de viruta.
+
+Las operaciones de estampado se clasifican en tres familias:
+\begin{enumerate}
+	\item \textbf{Corte:} separa una parte de la chapa por cizallamiento.
+	\item \textbf{Doblado y curvado:} modifican la forma de la chapa sin alterar
+	      idealmente su espesor.
+	\item \textbf{Embutido:} transforma una chapa plana en un cuerpo hueco, generalmente mediante una o más pasadas.
+\end{enumerate}
+
+\begin{aviso}[Idea importante]
+	En el estampado no se elimina material en forma de viruta. En el corte sí se separa una porción de chapa, pero la separación se produce por cizallamiento entre el punzón y la matriz.
+\end{aviso}
+
+% =====================================================================
+\section{Punzonado o corte de chapa}
+% =====================================================================
+
+\subsection{Principio de funcionamiento}
+El punzonado es una operación mecánica en la que un punzón y una matriz aplican fuerzas sobre la chapa hasta separar una parte metálica y obtener una figura determinada. Durante la penetración, el material se deforma y finalmente se cizalla a lo largo del contorno de corte.
+
+\subsection{Elementos de la herramienta}
+\begin{itemize}
+	\item \textbf{Punzón:} elemento que ejerce la fuerza y define el contorno de corte.
+	\item \textbf{Matriz:} elemento inferior que recibe al punzón y proporciona el borde de corte complementario.
+	\item \textbf{Guía del punzón:} mantiene alineado el movimiento del punzón.
+	\item \textbf{Guía de la chapa:} posiciona la chapa durante la operación.
+\end{itemize}
+
+\subsection{Juego entre punzón y matriz}
+El juego es la separación lateral entre el punzón y la matriz. Su valor se
+selecciona teniendo en cuenta el espesor y el tipo de material. La gráfica de la
+presentación muestra que el juego necesario aumenta con el espesor y cambia
+según el material: se presentan curvas para acero duro, latón/hierro/acero dulce
+y aluminio o metales ligeros.
+
+La presentación también indica una relación límite entre el espesor de la chapa
+y el diámetro del punzón; su expresión se recoge en el formulario final.
+
+\subsection{Disposición de figuras en la chapa}
+La disposición o anidamiento de figuras busca aprovechar mejor la superficie de la chapa, reduciendo el desperdicio de material. Para ello se consideran la separación entre piezas, los márgenes del contorno y la orientación de las figuras. Una disposición adecuada permite obtener más piezas por lámina.
+
+\subsection{Esfuerzo necesario para el corte}
+La fuerza de corte depende del perímetro total de la figura, del espesor de la chapa y de la resistencia del material al cizallamiento. Por eso, al aumentar el perímetro o el espesor, también aumenta la fuerza necesaria.
+
+La presentación aproxima la resistencia al corte como una fracción de la resistencia a la rotura por tracción. Esta aproximación se utiliza cuando no se dispone de un valor directo de resistencia al corte.
+
+\begin{defi}[Punzonado con punzón de goma]
+	La presentación muestra una alternativa en la que se utiliza un punzón de goma dura junto con una matriz de acero. La goma presiona la chapa contra el contorno de la matriz, permitiendo realizar determinados cortes o formas sin utilizar un punzón metálico convencional de geometría completa.
+\end{defi}
+
+% =====================================================================
+\section{Doblado y curvado}
+% =====================================================================
+
+\subsection{Concepto y comportamiento de la chapa}
+El doblado y el curvado modifican la forma de la chapa sin buscar alterar su espesor. Durante el doblado, la zona exterior de la curva se alarga y la zona interior se comprime. Entre ambas se encuentra la \textbf{superficie neutra}, cuya longitud permanece idealmente constante.
+
+\subsection{Fases y elementos de una estampa de doblado}
+El doblado puede realizarse progresivamente en varias fases hasta alcanzar la geometría deseada. Una estampa de doblado puede incorporar:
+\begin{itemize}
+	\item \textbf{Macho:} elemento superior que empuja la chapa.
+	\item \textbf{Hembra:} matriz inferior que recibe y conforma la chapa.
+	\item \textbf{Escuadras laterales:} ayudan a guiar y posicionar la pieza.
+	\item \textbf{Pernos de posición:} localizan la chapa antes del golpe.
+\end{itemize}
+
+\subsection{Línea neutra y desarrollo de la chapa}
+La línea neutra es la línea de la chapa que, durante el doblado, no experimenta
+alargamiento ni acortamiento longitudinal. Una vez localizada su posición, se
+puede calcular la longitud o desarrollo plano que debe tener la chapa antes de
+doblarla.
+
+En el ejemplo de la presentación se utiliza una posición aproximada de la línea neutra a partir del espesor de la chapa. La relación numérica correspondiente se incluye en el formulario final y debe entenderse como la aproximación utilizada en ese ejemplo.
+
+\subsection{Recuperación elástica o \textit{springback}}
+Al retirar la carga, una parte de la deformación elástica se recupera. Como
+consecuencia, el radio interior tiende a aumentar y el ángulo final puede
+diferir del ángulo impuesto por la matriz. Este fenómeno se denomina
+\textbf{recuperación elástica} o \textit{springback}.
+
+Para estimar esta recuperación, el ejercicio de la presentación utiliza una relación entre el radio interior inicial y el radio interior final, dependiente de un parámetro adimensional que combina radio, límite de fluencia, módulo de elasticidad y espesor. Después, se utiliza la conservación del arco de la fibra neutra para determinar el ángulo final.
+
+\subsection{Fuerza necesaria para el doblado}
+La fuerza requerida depende de la resistencia del material, del ancho y espesor de la chapa, y de la abertura de la matriz. La diapositiva teórica menciona las variables relacionadas con la flexión, pero la ecuación no se distingue en la imagen. Para el cálculo numérico de doblado en V, el ejercicio resuelto de la presentación sí proporciona una expresión analítica, que se incluye en el formulario final.
+
+\subsection{Otras operaciones de conformado de chapa}
+\begin{itemize}
+	\item \textbf{Curvado:} formación de una curvatura; se aplican los mismos
+	      conceptos considerados para el doblado.
+	\item \textbf{Arrollamiento:} enrollar el extremo de una chapa plana alrededor
+	      de un ojal, borde o rizo. La presentación da una relación de referencia para el
+	      diámetro mínimo realizable en chapa común de hierro.
+	\item \textbf{Bordonado:} arrollar el borde circular de un recipiente de chapa
+	      para formar un borde reforzado o redondeado.
+	\item \textbf{Cerrado:} operación de conformado que permite cerrar o completar
+	      el borde de una pieza.
+	\item \textbf{Perfilado:} transformar gradualmente una tira de chapa al hacerla pasar por pares sucesivos de rodillos de acero.
+	\item \textbf{Engrampado:} unir dos piezas de chapa o los extremos de una tira
+	      curvada mediante una doble acción de bordonado, buscando una unión hermética.
+\end{itemize}
+
+% =====================================================================
+\section{Embutido}
+% =====================================================================
+
+\subsection{Concepto y principio de funcionamiento}
+El embutido transforma una chapa plana en un cuerpo hueco, avanzando gradualmente en una o varias pasadas. En el embutido simple ideal no se modifica el espesor de la chapa; por ello, la superficie de la pieza producida es teóricamente equivalente a la de la chapa plana empleada.
+
+El procedimiento consiste en obligar al disco metálico a pasar, mediante la presión ejercida por un punzón, a través de una abertura cilíndrica de la matriz. La presentación indica que dicha abertura debe ser superior a dos veces el espesor del disco.
+
+\subsection{Deformación del material durante el embutido}
+Durante el proceso, los elementos de la chapa experimentan fuerzas radiales de tracción y fuerzas tangenciales de compresión. El material fluye desde la brida hacia la cavidad de la matriz, mientras el punzón desplaza progresivamente el fondo de la pieza.
+
+En una copa cilíndrica sin reborde, la superficie final puede considerarse como la suma del fondo circular y de la pared lateral. La conservación aproximada del área permite estimar el diámetro del disco plano inicial.
+
+\subsection{Relación de embutido}
+La relación de embutido compara el diámetro inicial del disco con el diámetro final de la copa. Permite evaluar la severidad de la operación y determinar si el embutido puede realizarse en una sola pasada.
+
+En el ejercicio de la presentación se indica que, para aceros comunes, una
+relación máxima típica de una sola pasada se encuentra aproximadamente entre 2.0
+y 2.2. Es una referencia orientativa, no un límite universal.
+
+\subsection{Pisador o sujetachapas}
+El pisador aplica presión sobre la brida del disco durante el embutido para evitar que se arrugue. La fuerza de sujeción depende de la presión específica aplicada y del área efectiva de la brida. Para determinarla, primero se calcula el área anular que queda entre el disco inicial y la abertura de la matriz.
+
+\begin{aviso}[Qué recordar del embutido]
+	El punzón empuja el material hacia la matriz; la brida debe poder fluir sin arrugarse. El pisador controla ese flujo. Una sujeción insuficiente favorece las arrugas, mientras que una sujeción excesiva dificulta el flujo de material.
+\end{aviso}
+
+% =====================================================================
+\section{Comparación de las operaciones principales}
+% =====================================================================
+
+\begin{center}
+	\small
+	\begin{tabularx}{\linewidth}{>{\bfseries}p{2.5cm}XX}
+		\toprule
+		Operación         & Objetivo principal                                   & Comportamiento del material                                                          \\
+		\midrule
+		Corte o punzonado & Separar una parte de la chapa y obtener un contorno. & El
+		material se cizalla entre el punzón y la matriz.                                                                                                                \\
+		Doblado o curvado & Cambiar la dirección o curvatura de la chapa.        & La cara
+		exterior se estira y la interior se comprime; aparece recuperación elástica al
+		descargar.                                                                                                                                                      \\
+		Embutido          & Transformar un disco plano en una pieza hueca.       & El material fluye desde la brida hacia la cavidad; el pisador evita el arrugamiento. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Cómo abordar los ejercicios de la presentación}
+% =====================================================================
+
+\subsection{Ejercicio de corte}
+\begin{enumerate}
+	\item Identificar la longitud total del contorno, el espesor de la chapa y la
+	      resistencia última al corte.
+	\item Convertir las magnitudes a un mismo sistema de unidades.
+	\item Calcular la fuerza máxima de corte.
+	\item Para estimar la energía, utilizar la penetración efectiva de fractura indicada en el problema. En el ejemplo se adopta el 60\% del espesor.
+\end{enumerate}
+
+\subsection{Ejercicio de recuperación elástica}
+\begin{enumerate}
+	\item Calcular el parámetro adimensional con el radio inicial, el límite de fluencia, el módulo de elasticidad y el espesor.
+	\item Evaluar la relación de radios y despejar el radio final.
+	\item Aplicar la conservación del arco de la fibra neutra para obtener el
+	      ángulo final.
+	\item Calcular la diferencia entre el ángulo impuesto por la matriz y el
+	      ángulo final.
+\end{enumerate}
+
+\subsection{Ejercicio de doblado en V}
+\begin{enumerate}
+	\item Identificar la resistencia última a la tracción, el ancho, el espesor, la abertura de la matriz y el factor geométrico.
+	\item Sustituir los datos en la ecuación de fuerza de doblado en V.
+	\item Comprobar que las unidades sean coherentes y expresar el resultado en N o kN.
+\end{enumerate}
+
+\subsection{Ejercicios de embutido}
+\begin{enumerate}
+	\item Para hallar el disco inicial, igualar el área del disco plano con la suma del área del fondo y la pared de la copa.
+	\item Calcular la relación de embutido y compararla con el intervalo orientativo indicado en la presentación.
+	\item Estimar la fuerza máxima de embutido.
+	\item Si se utiliza pisador, calcular primero el área efectiva de la brida y luego la fuerza de sujeción.
+\end{enumerate}
+
+% =====================================================================
+\section{Ideas clave para el examen}
+% =====================================================================
+
+\begin{itemize}
+	\item El estampado transforma chapas sin producir virutas; sus operaciones principales son corte, doblado/curvado y embutido.
+	\item En el corte, la fuerza aumenta con el perímetro, el espesor y la resistencia al cizallamiento.
+	\item El juego entre punzón y matriz depende del espesor y del material; se selecciona con la gráfica de la presentación.
+	\item En el doblado, la fibra exterior se estira y la interior se comprime; la línea neutra sirve para determinar el desarrollo.
+	\item El \textit{springback} ocurre al descargar la chapa y modifica el radio y el ángulo finales.
+	\item El embutido convierte un disco plano en un cuerpo hueco; el cálculo del disco inicial se basa en la conservación aproximada del área.
+	\item El pisador evita el arrugamiento de la brida durante el embutido.
+\end{itemize}
+
+\begin{defi}[Diferencias fundamentales]
+	\textbf{Corte:} separa material por cizallamiento.\\
+	\textbf{Doblado:} cambia la dirección o curvatura de la chapa.\\
+	\textbf{Embutido:} transforma una chapa plana en un cuerpo hueco mediante el flujo del material hacia la matriz.
+\end{defi}
+
+\vfill
+\begin{center}
+	{\small\color{azulprin}\textbf{Fin del resumen -- Semana 11}}
+\end{center}
+
+\end{document}

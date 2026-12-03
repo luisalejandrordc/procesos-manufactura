@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 10: El proceso de forja
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=2.15cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\definecolor{azulclaro}{RGB}{235,242,251}
+
+\titleformat{\section}{\Large\bfseries\color{azulprin}}{\thesection.}{0.6em}{}[\color{azulprin}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{azulprin}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rojoprin}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Procesos de Manufactura}
+\fancyhead[R]{\small Semana 10 -- El proceso de forja}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Cajas de estudio y formulario
+\newtcolorbox{formu}[1][]{enhanced,breakable,
+  colback=yellow!12,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{defi}[1][]{enhanced,breakable,
+  colback=blue!4,colframe=azulprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,breakable,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\ud}[1]{\,\mathrm{#1}}
+\newcommand{\epsdot}{\dot{\varepsilon}}
+\newcommand{\Yf}{\overline{Y}_f}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 10: El proceso de
+forja}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{defi}[Idea central]
+	La \textbf{forja} es un proceso de conformado en el que un metal se deforma de
+	manera controlada hasta alcanzar una forma determinada mediante la aplicaci\'on
+	de \textbf{presi\'on} o de \textbf{impactos sucesivos}. La deformaci\'on
+	pl\'astica hace que el material fluya y adopte la geometr\'ia impuesta por las
+	herramientas.
+\end{defi}
+
+\section{Caracter\'isticas de los productos forjados}
+Los productos forjados se utilizan cuando se necesitan piezas resistentes y
+repetibles, especialmente en componentes sometidos a cargas. Sus principales
+caracter\'isticas son:
+\begin{itemize}
+	\item \textbf{Repetibilidad:} permiten fabricar largas series de productos
+	      id\'enticos.
+	\item \textbf{Buenas propiedades mec\'anicas:} presentan tenacidad,
+	      ductilidad y resistencia a la fatiga.
+	\item \textbf{Integridad metal\'urgica y fibrado direccional:} el flujo de
+	      grano sigue el contorno de la pieza, favoreciendo su comportamiento
+	      mec\'anico y
+	      su resistencia.
+	\item \textbf{Alta productividad:} permiten obtener un elevado n\'umero de
+	      piezas por hora.
+	\item \textbf{Adecuaci\'on a series largas:} el coste de estampas y medios de
+	      producci\'on suele justificar la forja cuando se fabrica un volumen elevado.
+	\item \textbf{Mecanizado posterior:} las superficies funcionales y cotas que
+	      requieren mejores tolerancias o acabado normalmente necesitan operaciones
+	      posteriores de mecanizado.
+\end{itemize}
+
+Entre sus aplicaciones se encuentran componentes de automoci\'on, piezas de
+motores de aeronaves, engranajes, ganchos y determinados implantes biom\'edicos.
+
+\begin{aviso}[Idea importante]
+	La ventaja mec\'anica de la forja se relaciona con la integridad del material
+	y
+	con el \textbf{fibrado direccional} que acompa\~na el contorno de la pieza. No
+	debe confundirse con el aspecto de una pieza fundida o mecanizada, cuyo flujo de
+	grano es diferente.
+\end{aviso}
+
+\section{Forja libre y forja con estampas}
+\subsection{Forja libre}
+En la forja libre el flujo del metal \textbf{no queda confinado por completo} por la geometr\'ia de los utillajes. Se emplea para:
+\begin{itemize}
+	\item Piezas relativamente sencillas, como ejes y discos.
+	\item Obtener preformas que posteriormente se transformar\'an en piezas
+	      m\'as complejas.
+	\item Operaciones que requieren utillajes simples y flexibilidad geom\'etrica.
+\end{itemize}
+
+\subsection{Forja con estampas}
+En la forja con estampas, el flujo del metal est\'a limitado por la forma de las herramientas o estampas. Estas herramientas:
+\begin{itemize}
+	\item Son costosas y se fabrican mediante mecanizado.
+	\item Deben soportar cargas y temperaturas elevadas.
+	\item Definen la geometr\'ia que adquirir\'a el material durante el cierre.
+\end{itemize}
+
+El material sobrante puede salir hacia el exterior y formar la \textbf{rebaba}. Para piezas complejas, el proceso puede organizarse en varias etapas, cada una con su utillaje correspondiente.
+
+\begin{center}
+	\small
+	\begin{tabularx}{\linewidth}{>{\bfseries}p{3.0cm}XX}
+		\toprule
+		Caracter\'istica   & Forja libre                                        &
+		Forja con estampas
+		\\
+		\midrule
+		Flujo del metal    & No est\'a confinado por una cavidad cerrada.       &
+		Est\'a limitado por la geometr\'ia de las estampas.                                                                                        \\
+		Utillaje           & Simple.                                            &
+		Costoso y mecanizado.                                                                                                                      \\
+		Uso habitual       & Piezas sencillas o preformas.                      & Piezas de geometr\'ia definida y series de producci\'on.         \\
+		Exceso de material & No se destaca una rebaba definida por una cavidad. & Puede salir por la separaci\'on de las estampas formando rebaba. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\section{Conceptos b\'asicos de dise\~no de productos forjados}
+\subsection{Coste de una pieza forjada}
+El coste final de un producto forjado est\'a compuesto por:
+\begin{itemize}
+	\item Costes de material.
+	\item Costes de utillajes.
+	\item Costes de producci\'on.
+	\item Costes de mecanizado posterior.
+\end{itemize}
+
+El \textbf{coste unitario depende del tama\~no de la serie}. Cuanto mayor sea la
+cantidad producida, m\'as conveniente puede resultar dise\~nar la forma forjada
+para que se aproxime a la forma final y as\'i reducir el mecanizado. Sin
+embargo, la forja impone restricciones: no es posible obtener cualquier
+geometr\'ia directamente.
+
+\subsection{Limitaciones geom\'etricas}
+\begin{enumerate}
+	\item \textbf{\'Angulos de salida:} las paredes verticales requieren
+	      inclinaci\'on para facilitar la extracci\'on de la pieza de la estampa.
+	\item \textbf{Radios de acuerdo:} se necesitan transiciones redondeadas; no es apropiado dise\~nar aristas vivas.
+	\item \textbf{Paredes delgadas:} son dif\'iciles de llenar y formar
+	      correctamente.
+	\item \textbf{Tolerancias y acabado:} en particular en la forja en caliente,
+	      las tolerancias y el acabado superficial suelen ser menos precisos que
+	      los
+	      requeridos en superficies funcionales.
+	\item \textbf{Agujeros peque\~nos:} no suelen poder obtenerse directamente
+	      mediante forja.
+\end{enumerate}
+
+Los radios peque\~nos y las aristas vivas pueden dificultar el flujo del
+material y favorecer la aparici\'on de grietas. En cambio, los radios amplios
+facilitan el flujo pl\'astico. Cuando una caracter\'istica no pueda obtenerse
+por forja o necesite mayor precisi\'on, se recurre al \textbf{mecanizado
+	posterior}.
+
+\section{Prensas y martillos}
+Los equipos de forja se agrupan en dos grandes categor\'ias: \textbf{prensas}, que aplican presi\'on, y \textbf{martillos}, que aplican impactos sucesivos.
+
+\subsection{Prensas}
+Las prensas producen una deformaci\'on m\'as homog\'enea y, en general, mejores
+tolerancias que los martillos. Su capacidad se define por la \textbf{fuerza
+	disponible durante la carrera de bajada de la estampa}.
+
+\subsubsection{Prensas mec\'anicas}
+\begin{itemize}
+	\item Utilizan un mecanismo de \textbf{biela-manivela}.
+	\item La energ\'ia se almacena en un \textbf{volante de inercia}.
+	\item La fuerza y la velocidad dependen de la cinem\'atica de la prensa.
+	\item La fuerza disponible var\'ia a lo largo de la carrera; por ello se
+	      distingue entre fuerza nominal y fuerza m\'axima.
+\end{itemize}
+
+\subsubsection{Prensas hidr\'aulicas}
+\begin{itemize}
+	\item Son accionadas por un cilindro hidr\'aulico servocontrolado.
+	\item La fuerza y la velocidad dependen de la presi\'on y del caudal del fluido en el cilindro.
+	\item Tienen menor productividad que las prensas mec\'anicas.
+	\item Son adecuadas para la forja libre de piezas grandes, porque pueden
+	      desarrollar fuerzas elevadas y controlar con precisi\'on la posici\'on de la
+	      estampa superior.
+	\item Su coste y mantenimiento son mayores que los de las prensas mec\'anicas.
+\end{itemize}
+
+\subsection{Martillos}
+Los martillos deforman el material mediante impactos sucesivos. En comparaci\'on con las prensas, producen una deformaci\'on m\'as superficial. En general, son m\'as baratos y flexibles; su capacidad se define por la \textbf{energ\'ia disponible en el momento del impacto}.
+
+\subsubsection{Martillos de ca\'ida por gravedad}
+La maza se eleva hasta una altura y cae por acci\'on de la gravedad. La
+energ\'ia potencial se transforma en energ\'ia cin\'etica durante la ca\'ida. La
+altura puede controlarse electr\'onicamente o mediante un sistema de
+elevaci\'on.
+
+\subsubsection{Martillos de ca\'ida activada}
+La ca\'ida se acelera mediante aire comprimido o presi\'on hidr\'aulica. Por
+ello, se alcanzan energ\'ias de impacto mayores que en los martillos de ca\'ida
+por gravedad.
+
+\subsubsection{P\'erdidas de energ\'ia y martillos de contragolpe}
+Parte de la energ\'ia del impacto se disipa en la estructura y en la
+cimentaci\'on. La presentaci\'on relaciona el rendimiento del martillo con el
+cociente entre la masa de la cimentaci\'on y el conjunto yunque--chabota, y la
+masa de ca\'ida. Los martillos de \textbf{contragolpe} reducen la energ\'ia
+disipada en la cimentaci\'on al concentrar la energ\'ia en la pieza; como
+contrapartida, son menos precisos.
+
+\begin{center}
+	\small
+	\begin{tabularx}{\linewidth}{>{\bfseries}p{2.6cm}XX}
+		\toprule
+		Equipo              & Ventajas y comportamiento
+		                    & Limitaciones o uso indicado
+		\\
+		\midrule
+		Prensa mec\'anica   & Alta productividad; mecanismo de biela-manivela y volante de inercia.                      & La fuerza y velocidad dependen de la cinem\'atica de la prensa.                                 \\
+		Prensa hidr\'aulica & Grandes fuerzas y control de la posici\'on de la
+		estampa.            & Menor productividad, mayor coste y
+		mantenimiento; adecuada para grandes piezas y forja libre.                                                                                                                                                         \\
+		Martillo            & Flexible y, en general, m\'as econ\'omico; capacidad definida por la energ\'ia de impacto. & Deformaci\'on m\'as superficial; parte de la energ\'ia se disipa en estructura y cimentaci\'on. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\section{Simulaci\'on por ordenador del proceso de forja}
+La forja combina plasticidad a alta temperatura, geometr\'ia cambiante y elevadas tasas de deformaci\'on. Por ello, calcular manualmente las presiones, deformaciones, temperaturas locales y esfuerzos puede ser complejo. El \textbf{m\'etodo de los elementos finitos (MEF)} permite estudiar estos fen\'omenos mediante simulaci\'on.
+
+\subsection{Objetivos de la simulaci\'on}
+\begin{itemize}
+	\item Calcular las fuerzas y energ\'ias necesarias para realizar la forja.
+	\item Probar virtualmente distintas preformas antes de fabricar los
+	      utillajes.
+	\item Analizar el flujo del material y optimizar radios, espesores y rebaba.
+	\item Estudiar la influencia de la temperatura de forja.
+	\item Calcular tensiones y deformaciones sobre las estampas.
+\end{itemize}
+
+\subsection{Datos necesarios}
+\begin{enumerate}
+	\item \textbf{Geometr\'ia:} archivos CAD de las estampas y del taco o
+	      material de partida.
+	\item \textbf{Material de la pieza:} ecuaci\'on constitutiva que relacione tensi\'on, deformaci\'on, tasa de deformaci\'on y temperatura.
+	\item \textbf{Material de las estampas:} propiedades como m\'odulo de elasticidad y conductividad t\'ermica.
+	\item \textbf{Lubricante:} coeficiente de fricci\'on y conductividad
+	      t\'ermica, entre otras propiedades.
+	\item \textbf{Equipo:} caracter\'isticas del martillo o de la prensa.
+\end{enumerate}
+
+\begin{formu}[Relaci\'on constitutiva del material]
+	\[
+		\sigma=\sigma\left(\varepsilon,\dot{\varepsilon},T\right)
+	\]
+	\textbf{Variables:} $\sigma$ = tensi\'on o esfuerzo del material (Pa o MPa);
+	$\varepsilon$ = deformaci\'on; $\dot{\varepsilon}$ = tasa de deformaci\'on
+	(s$^{-1}$); $T$ = temperatura (\,$^\circ$C o K, seg\'un los datos del modelo).
+	La relaci\'on expresa que el comportamiento del material depende de estas
+	variables.
+\end{formu}
+
+\section{Empresas y productos mencionados}
+La presentaci\'on incluye ejemplos de empresas vinculadas a la fabricaci\'on de piezas forjadas y de prensas:
+\begin{itemize}
+	\item \textbf{Sistemas Forjados de Precisi\'on (SFP):} productos para
+	      automoci\'on y mec\'anica en general.
+	\item \textbf{Forging Products S.A.:} productos para automoci\'on, ferrocarril y veh\'iculo industrial.
+	\item \textbf{CIE Automotive:} productos para automoci\'on.
+	\item \textbf{Forjas de Berriz:} productos para automoci\'on y veh\'iculo industrial.
+	\item \textbf{LOIRE SAFE:} dise\~no y fabricaci\'on de prensas hidr\'aulicas.
+\end{itemize}
+La diapositiva tambi\'en menciona, entre otras, las empresas Alcorta Forging
+Group, ONA PRES, FORBRASS y FORDEBA.
+
+\newpage
+\section{Claves para resolver los ejercicios}
+\begin{enumerate}
+	\item \textbf{Forja de un cilindro:} aplicar conservaci\'on de volumen para hallar el di\'ametro y el \ area finales; calcular la tasa de deformaci\'on; obtener el esfuerzo de fluencia con la ley del material; finalmente, calcular la fuerza incorporando la correcci\'on por fricci\'on.
+	\item \textbf{Compresi\'on con ley de Hollomon:} calcular primero la deformaci\'on real $\varepsilon=\ln(h_0/h_f)$; luego el esfuerzo promedio; corregir por fricci\'on o eficiencia seg\'un el modelo indicado y multiplicar por el \ area proyectada.
+	\item \textbf{Acu\~nado de un disco:} distinguir la presi\'on local $p(r)$ de
+	      la presi\'on media $\overline p$. Si el modelo local predice presiones
+	      f\'isicamente excesivas, el ejercicio emplea la aproximaci\'on de
+	      Siebel.
+	\item \textbf{Extrusi\'on:} calcular la relaci\'on $R_x=A_0/A_f$ y la
+	      deformaci\'on real. Identificar si corresponde la f\'ormula simplificada
+	      o la
+	      ecuaci\'on de Johnson con fricci\'on en el dado y en el contenedor. La fuerza
+	      del pist\'on es presi\'on por \ area inicial.
+	\item \textbf{Trefilado:} determinar la reducci\'on de \ area y la
+	      deformaci\'on real; calcular el esfuerzo de trefilado y compararlo con el
+	      l\'imite de tracci\'on del alambre.
+\end{enumerate}
+
+\begin{aviso}[No confundir las leyes del material]
+	En los ejercicios aparecen dos expresiones distintas: $\sigma=K\varepsilon^n$
+	(ley de Hollomon, dependiente de la deformaci\'on) y
+	$\sigma=C(\dot\varepsilon)^m$ (dependiente de la tasa de deformaci\'on). Debe
+	utilizarse la ley que indique el enunciado; sus constantes y exponentes no son
+	intercambiables.
+\end{aviso}
+
+\section{Preguntas de repaso para el examen}
+\begin{enumerate}
+	\item \textbf{\textquestiondown Por qu\'e se utiliza la forja en componentes
+		      de autom\'ovil sometidos a carga?} Por sus buenas propiedades mec\'anicas,
+	      especialmente tenacidad, ductilidad y resistencia a la fatiga, relacionadas con
+	      la integridad metal\'urgica y el fibrado direccional.
+	\item \textbf{\textquestiondown Por qu\'e una prensa hidr\'aulica es adecuada para grandes piezas de forja libre?} Porque puede desarrollar grandes fuerzas y controlar con precisi\'on la posici\'on de la estampa superior, aunque su productividad es menor y su coste y mantenimiento son mayores.
+	\item \textbf{\textquestiondown Qu\'e acero se utiliza para las estampas?} La presentaci\'on deja esta cuesti\'on como investigaci\'on y no especifica un tipo de acero.
+	\item \textbf{\textquestiondown C\'omo evoluciona la fuerza en la forja con estampas?} El esquema muestra que la fuerza aumenta al avanzar el cierre y alcanza un m\'aximo cuando la cavidad est\'a pr\'acticamente llena y comienza a formarse la rebaba. La diapositiva plantea explicar el m\'aximo al final de la carrera.
+	\item \textbf{\textquestiondown Qu\'e se necesita para simular el proceso?} Geometr\'ia CAD, datos constitutivos del material de la pieza, propiedades de estampas y lubricante, y caracter\'isticas del martillo o prensa.
+	\item \textbf{\textquestiondown Qu\'e ocurre con la energ\'ia de un martillo?} Una parte se disipa en la estructura y la cimentaci\'on. Los martillos de contragolpe reducen esta disipaci\'on, pero son menos precisos.
+	\item \textbf{\textquestiondown Qu\'e restricciones de dise\~no deben considerarse?} \ Angulos de salida, radios de acuerdo, evitar paredes muy delgadas y agujeros peque\~nos, y considerar que tolerancias y acabados pueden requerir mecanizado posterior.
+\end{enumerate}
+
+\begin{defi}[Resumen de lo m\'as importante]
+	\begin{itemize}
+		\item \textbf{Forja libre:} flujo no confinado; piezas sencillas o preformas; utillajes simples.
+		\item \textbf{Forja con estampas:} flujo confinado por las herramientas; puede generar rebaba; utillajes costosos.
+		\item \textbf{Prensas:} aplican presi\'on. Las mec\'anicas emplean biela-manivela y volante; las hidr\'aulicas destacan por sus grandes fuerzas y control.
+		\item \textbf{Martillos:} aplican impactos; capacidad definida por energ\'ia. Pueden ser de ca\'ida por gravedad o activada.
+		\item \textbf{Dise\~no:} prever \ angulos de salida y radios amplios; evitar aristas vivas y paredes muy delgadas; prever mecanizado en detalles que no se puedan forjar.
+		\item \textbf{Simulaci\'on MEF:} permite estimar fuerzas, energ\'ias, flujo, temperatura y esfuerzos en las estampas.
+	\end{itemize}
+\end{defi}
+
+\end{document}

@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 9: Maquinas herramienta y economia del mecanizado
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\geometry{margin=2.2cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\newcommand{\Tc}{T_{c}}
+\newcommand{\Tm}{T_{m}}
+\newcommand{\Th}{T_{h}}
+\newcommand{\Tt}{T_{t}}
+\newcommand{\np}{n_{p}}
+\newcommand{\Cc}{C_{c}}
+\newcommand{\Czero}{C_{0}}
+\newcommand{\Ct}{C_{t}}
+
+% Cajas del formulario, siguiendo el estilo del documento de referencia.
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\newtcolorbox{formu}[1][]{enhanced,
+  colback=white,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 9: Economia del
+mecanizado}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+
+\section{Semana 9: Economía del mecanizado}
+
+\begin{formu}[1. Tiempo total del ciclo de produccion por pieza]
+	\[
+		T_c=T_h+T_m+\frac{T_t}{n_p}
+	\]
+	\begin{itemize}[nosep]
+		\item $T_c$: tiempo total del ciclo de produccion por pieza (min/pieza).
+		\item $T_h$: tiempo no productivo de manejo: montaje y desmontaje de la
+		      pieza y retorno de la herramienta al inicio del corte (min/pieza).
+		\item $T_m$: tiempo efectivo de mecanizado de una pieza (min/pieza).
+		\item $T_t$: tiempo necesario para cambiar la herramienta gastada
+		      (min/cambio).
+		\item $n_p$: numero de piezas mecanizadas durante una vida util de la
+		      herramienta (piezas/herramienta).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[2. Tiempo de mecanizado: expresion general]
+	\[
+		T_m=\frac{K}{v}
+	\]
+	\begin{itemize}[nosep]
+		\item $T_m$: tiempo de mecanizado por pieza.
+		\item $K$: constante propia de la operacion, que depende de la geometria y
+		      del avance.
+		\item $v$: velocidad de corte.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[3. Tiempo de mecanizado en torneado]
+	\[
+		T_m=\frac{\pi D L}{v f}
+	\]
+	\begin{itemize}[nosep]
+		\item $T_m$: tiempo de torneado de la pieza.
+		\item $D$: diametro de la pieza que se mecaniza.
+		\item $L$: longitud que se va a tornear.
+		\item $v$: velocidad de corte.
+		\item $f$: avance de la herramienta por revolucion de la pieza (longitud/rev).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[4. Numero de piezas por vida de herramienta]
+	\[
+		n_p=\frac{T}{T_m}
+	\]
+	\begin{itemize}[nosep]
+		\item $n_p$: numero de piezas que se pueden mecanizar con una herramienta
+		      antes de cambiarla.
+		\item $T$: vida util de la herramienta (min/herramienta).
+		\item $T_m$: tiempo de mecanizado requerido para una pieza (min/pieza).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[5. Relacion de vida util de la herramienta]
+	\[
+		T=\left(\frac{C}{v}\right)^{1/n}
+	\]
+	\begin{itemize}[nosep]
+		\item $T$: vida util de la herramienta.
+		\item $C$: constante del modelo de vida de herramienta.
+		\item $v$: velocidad de corte.
+		\item $n$: exponente del modelo de vida de herramienta.
+	\end{itemize}
+	$C$ y $n$ dependen de la combinacion de material, herramienta y condiciones de
+	corte. Esta relacion permite expresar la vida de la herramienta en funcion de
+	la
+	velocidad.
+\end{formu}
+
+\begin{formu}[6. Numero de piezas por herramienta en torneado]
+	\[
+		n_p=\frac{f C^{1/n}}{\pi D L\,v^{(1/n)-1}}
+	\]
+	\begin{itemize}[nosep]
+		\item $n_p$: numero de piezas producidas por vida de herramienta.
+		\item $f$: avance por revolucion.
+		\item $C$: constante de la relacion de vida de herramienta.
+		\item $n$: exponente de la relacion de vida de herramienta.
+		\item $D$: diametro de la pieza.
+		\item $L$: longitud mecanizada.
+		\item $v$: velocidad de corte.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[7. Velocidad de corte para tiempo minimo de produccion]
+	\[
+		v_{\max}=\frac{C}{\left[\left(\frac{1}{n}-1\right)T_t\right]^n}
+	\]
+	\begin{itemize}[nosep]
+		\item $v_{\max}$: velocidad de corte que minimiza el tiempo de produccion
+		      por pieza y maximiza la tasa de produccion.
+		\item $C$: constante del modelo de vida de herramienta.
+		\item $n$: exponente del modelo de vida de herramienta.
+		\item $T_t$: tiempo requerido para cambiar la herramienta.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[8. Vida de herramienta para tiempo minimo]
+	\[
+		T_{\max}=\left(\frac{1}{n}-1\right)T_t
+	\]
+	\begin{itemize}[nosep]
+		\item $T_{\max}$: vida de herramienta correspondiente a la condicion de
+		      maxima produccion (min/herramienta).
+		\item $n$: exponente del modelo de vida de herramienta.
+		\item $T_t$: tiempo de cambio de herramienta (min/cambio).
+	\end{itemize}
+	En esta notacion, $T_{\max}$ es la vida de herramienta asociada a $v_{\max}$;
+	no representa la vida util maxima posible en cualquier condicion.
+\end{formu}
+
+\begin{formu}[9. Costos parciales por pieza]
+	\begin{align*}
+		C_{\text{manejo}} & =C_0T_h             & C_{\text{mecanizado}}  & =C_0T_m
+		\\
+		C_{\text{cambio}} & =\frac{C_0T_t}{n_p} & C_{\text{herramienta}} &
+		=\frac{C_t}{n_p}
+	\end{align*}
+	\begin{itemize}[nosep]
+		\item $C_{\text{manejo}}$: costo del tiempo de montaje, desmontaje y
+		      manipulacion de la pieza.
+		\item $C_{\text{mecanizado}}$: costo del tiempo durante el cual se realiza
+		      el mecanizado.
+		\item $C_{\text{cambio}}$: costo del tiempo de cambio de herramienta
+		      distribuido entre las piezas.
+		\item $C_{\text{herramienta}}$: costo de la herramienta distribuido entre
+		      las piezas mecanizadas.
+		\item $C_0$: tasa de costo del tiempo de trabajo/maquina (Bs/min, segun la
+		      presentacion).
+		\item $T_h$, $T_m$ y $T_t$: tiempos de manejo, mecanizado y cambio de
+		      herramienta, respectivamente.
+		\item $n_p$: numero de piezas producidas por vida de herramienta.
+		\item $C_t$: costo de la herramienta por vida.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[10. Costo total de produccion por pieza]
+	\[
+		C_c=C_0T_h+C_0T_m+\frac{C_0T_t}{n_p}+\frac{C_t}{n_p}
+	\]
+	\begin{itemize}[nosep]
+		\item $C_c$: costo total de produccion por pieza.
+		\item $C_0$: tasa de costo del tiempo de trabajo/maquina (Bs/min).
+		\item $T_h$, $T_m$ y $T_t$: tiempos de manejo, mecanizado y cambio de
+		      herramienta, respectivamente.
+		\item $n_p$: numero de piezas por vida de herramienta.
+		\item $C_t$: costo de la herramienta por vida.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[11. Costo de una herramienta reafilable]
+	\[
+		C_t=\frac{P_t}{n_g}+T_gC_g
+	\]
+	\begin{itemize}[nosep]
+		\item $C_t$: costo de la herramienta por vida (Bs/vida de herramienta).
+		\item $P_t$: precio de compra de la herramienta (Bs/herramienta).
+		\item $n_g$: numero de vidas o usos que se obtienen de la herramienta
+		      mediante reafilado.
+		\item $T_g$: tiempo necesario para afilar o reafilar la herramienta por vida
+		      (min/vida).
+		\item $C_g$: tasa de costo del afilado (Bs/min).
+	\end{itemize}
+	La presentacion indica como referencia de $n_g$: entre 5 y 10 para
+	herramientas de desbaste, y entre 10 y 20 para herramientas de acabado.
+\end{formu}
+
+\begin{formu}[12. Velocidad de corte para costo minimo]
+	\[
+		v_{\min}=C\left[\frac{n}{1-n}\,\frac{C_0}{C_0T_t+C_t}\right]^n
+	\]
+	\begin{itemize}[nosep]
+		\item $v_{\min}$: velocidad de corte que minimiza el costo de produccion por
+		      pieza.
+		\item $C$: constante del modelo de vida de herramienta.
+		\item $n$: exponente del modelo de vida de herramienta.
+		\item $C_0$: tasa de costo del tiempo de trabajo/maquina.
+		\item $T_t$: tiempo necesario para cambiar la herramienta.
+		\item $C_t$: costo de la herramienta por vida.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[13. Vida de herramienta para costo minimo]
+	\[
+		T_{\min}=\frac{n}{1-n}\left(\frac{C_0T_t+C_t}{C_0}\right)
+	\]
+	\begin{itemize}[nosep]
+		\item $T_{\min}$: vida de herramienta correspondiente a la condicion de
+		      costo minimo.
+		\item $n$: exponente del modelo de vida de herramienta.
+		\item $C_0$: tasa de costo del tiempo de trabajo/maquina.
+		\item $T_t$: tiempo de cambio de herramienta.
+		\item $C_t$: costo de la herramienta por vida.
+	\end{itemize}
+\end{formu}
+
+\section{Semana 10: El procesos de forja}
+
+\subsection{Energ\'ia de los martillos}
+\begin{formu}[1. Martillo de ca\'ida por gravedad]
+	\[
+		E_T=\frac{1}{2}mV^2=mgh
+	\]
+	\begin{itemize}
+		\item $E_T$: energ\'ia disponible en el impacto (J).
+		\item $m$: masa de la maza o masa de ca\'ida (kg).
+		\item $V$: velocidad de la maza justo antes del impacto (m/s).
+		\item $g$: aceleraci\'on de la gravedad (aprox. $9.81\;\text{m/s}^2$).
+		\item $h$: altura de ca\'ida (m).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[2. Martillo de ca\'ida activada]
+	\[
+		E_T=mgh+pSh
+	\]
+	\begin{itemize}
+		\item $E_T$: energ\'ia total disponible para el impacto (J).
+		\item $m$: masa de la maza (kg); $g$: aceleraci\'on de la gravedad
+		      (m/s$^2$).
+		\item $h$: altura o carrera de ca\'ida considerada (m).
+		\item $p$: presi\'on del aire o fluido de accionamiento (Pa).
+		\item $S$: \'area del cilindro de accionamiento (m$^2$).
+	\end{itemize}
+\end{formu}
+
+\subsection{Deformaci\'on de un tocho cil\'indrico}
+\begin{formu}[3. Conservaci\'on de volumen]
+	\[
+		V=\frac{\pi D_0^2}{4}h_0=\frac{\pi D_f^2}{4}h_f
+		\qquad\Longrightarrow\qquad
+		A_f=\frac{V}{h_f},\quad D_f=\sqrt{\frac{4A_f}{\pi}},\quad R_f=\frac{D_f}{2}
+	\]
+	\begin{itemize}
+		\item $V$: volumen del material (mm$^3$ o m$^3$), considerado constante.
+		\item $D_0$, $D_f$: di\'ametros inicial y final del tocho (mm o m).
+		\item $h_0$, $h_f$: alturas inicial y final (mm o m).
+		\item $A_f$: \'area de la cara de contacto al final de la deformaci\'on
+		      (mm$^2$ o m$^2$).
+		\item $R_f$: radio final del tocho (mm o m).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[4. Tasa de deformaci\'on al final de la carrera]
+	\[
+		\dot{\varepsilon}_f=\frac{v}{h_f}
+	\]
+	\textbf{Variables:} $\dot{\varepsilon}_f$ = tasa instant\'anea de
+	deformaci\'on al final (s$^{-1}$); $v$ = velocidad de la prensa o del ariete
+	(mm/s o m/s); $h_f$ = altura final del tocho (en la misma unidad de longitud
+	que
+	$v$). El cociente debe expresarse en s$^{-1}$.
+\end{formu}
+
+\begin{formu}[5. Ley de comportamiento dependiente de la tasa de deformaci\'on]
+	\[
+		\sigma_f=C\left(\dot{\varepsilon}_f\right)^m
+	\]
+	\textbf{Variables:} $\sigma_f$ = esfuerzo de fluencia instant\'aneo (MPa); $C$
+	= constante del material para la temperatura considerada (con unidades
+	compatibles con la tasa de deformaci\'on); $\dot{\varepsilon}_f$ = tasa de
+	deformaci\'on final (s$^{-1}$); $m$ = exponente de sensibilidad a la tasa de
+	deformaci\'on (adimensional).
+\end{formu}
+
+\begin{formu}[6. Fuerza m\'axima de forja con correcci\'on por fricci\'on --
+		f\'ormula de Siebel]
+	\[
+		F_{\max}=\sigma_f A_f\left(1+\frac{2\mu R_f}{3h_f}\right)
+	\]
+	\begin{itemize}
+		\item $F_{\max}$: fuerza m\'axima de forjado (N).
+		\item $\sigma_f$: esfuerzo de fluencia instant\'aneo (MPa = N/mm$^2$ si se
+		      usan mm).
+		\item $A_f$: \'area de contacto final (mm$^2$).
+		\item $\mu$: coeficiente de fricci\'on entre las superficies (adimensional).
+		\item $R_f$: radio final de la pieza (mm); $h_f$: altura final (mm).
+	\end{itemize}
+\end{formu}
+
+\subsection{Esfuerzo de fluencia y deformaci\'on real}
+\begin{formu}[7. Deformaci\'on real en compresi\'on]
+	\[
+		\varepsilon=\ln\left(\frac{h_0}{h_f}\right)
+	\]
+	\textbf{Variables:} $\varepsilon$ = deformaci\'on real o verdadera
+	(adimensional); $h_0$ = altura inicial; $h_f$ = altura final. Las alturas deben
+	expresarse en la misma unidad. Se emplea en los ejercicios de compresi\'on de
+	un
+	tocho.
+\end{formu}
+
+\begin{formu}[8. Ley de Hollomon]
+	\[
+		\sigma=K\varepsilon^n
+		\qquad\qquad
+		\overline{\sigma}=\frac{K\varepsilon^n}{n+1}
+	\]
+	\textbf{Variables:} $\sigma$ = esfuerzo de fluencia para una deformaci\'on
+	dada (MPa); $\overline{\sigma}$ = esfuerzo de fluencia promedio desde cero
+	hasta
+	$\varepsilon$ (MPa); $K$ = coeficiente de resistencia del material (MPa);
+	$\varepsilon$ = deformaci\'on real (adimensional); $n$ = exponente de
+	endurecimiento por deformaci\'on (adimensional).
+\end{formu}
+
+\begin{formu}[9. Esfuerzo promedio de fluencia en deformaci\'on plana]
+	\[
+		\overline{\sigma}_{dp}=\frac{2}{\sqrt{3}}\,\frac{K\varepsilon^n}{n+1}
+	\]
+	\textbf{Variables:} $\overline{\sigma}_{dp}$ = esfuerzo promedio de fluencia
+	para deformaci\'on plana (MPa); $K$, $n$ y $\varepsilon$ = par\'ametros de la
+	ley de Hollomon descritos anteriormente. El factor $2/\sqrt{3}$ corresponde a
+	la
+	condici\'on de deformaci\'on plana empleada en el ejercicio.
+\end{formu}
+
+\begin{formu}[10. Presi\'on y carga real con eficiencia]
+	\[
+		p_{\mathrm{real}}=\frac{\overline{\sigma}_{dp}}{\eta}
+		\qquad\qquad
+		F=p_{\mathrm{real}}A_f
+	\]
+	\textbf{Variables:} $p_{\mathrm{real}}$ = presi\'on real promedio de forja
+	(MPa); $\overline{\sigma}_{dp}$ = esfuerzo promedio en deformaci\'on plana
+	(MPa); $\eta$ = eficiencia del proceso o del equipo (adimensional, entre 0 y
+	1);
+	$F$ = carga real promedio (N); $A_f$ = \'area proyectada final (mm$^2$ si la
+	presi\'on est\'a en MPa).
+\end{formu}
+
+\subsection{Acu\~nado de discos}
+\begin{formu}[11. Distribuci\'on radial de presi\'on con fricci\'on de Coulomb]
+	\[
+		p(r)=\sigma_f\,e^{\frac{2\mu}{h}(R-r)}
+	\]
+	\textbf{Variables:} $p(r)$ = presi\'on local a una distancia radial $r$ (MPa);
+	$\sigma_f$ = esfuerzo de fluencia del material (MPa); $\mu$ = coeficiente de
+	fricci\'on (adimensional); $h$ = espesor del disco (mm); $R$ = radio exterior
+	del disco (mm); $r$ = coordenada radial medida desde el centro (mm), con $0\leq
+		r\leq R$.
+\end{formu}
+
+\begin{formu}[12. Presi\'on media aproximada de Siebel para un disco delgado]
+	\[
+		\overline{p}=\sigma_f\left(1+\frac{\mu D}{3h}\right)
+		\qquad\qquad
+		A=\frac{\pi D^2}{4}
+		\qquad\qquad
+		F=\overline{p}A
+	\]
+	\textbf{Variables:} $\overline{p}$ = presi\'on media de acu\~nado (MPa);
+	$\sigma_f$ = esfuerzo de fluencia (MPa); $\mu$ = coeficiente de fricci\'on; $D$
+	= di\'ametro del disco (mm); $h$ = espesor del disco (mm); $A$ = \'area
+	proyectada del disco (mm$^2$); $F$ = fuerza total de acu\~nado (N).
+\end{formu}
+
+\subsection{Extrusi\'on}
+\begin{formu}[13. Relaci\'on de extrusi\'on y deformaci\'on real]
+	\[
+		R_x=\frac{A_0}{A_f}
+		\qquad\qquad
+		\varepsilon_x=\ln(R_x)
+	\]
+	Para secciones circulares:
+	\[
+		R_x=\left(\frac{D_0}{D_f}\right)^2
+	\]
+	\textbf{Variables:} $R_x$ = relaci\'on de extrusi\'on (adimensional); $A_0$,
+	$A_f$ = \ areas inicial y final (mm$^2$); $D_0$, $D_f$ = di\'ametros inicial y
+	final para una secci\'on circular (mm); $\varepsilon_x$ = deformaci\'on real de
+	extrusi\'on (adimensional).
+\end{formu}
+
+\begin{formu}[14. Presi\'on de extrusi\'on directa -- caso simplificado]
+	\[
+		P=K_x\,\overline{Y}_f\,\varepsilon_x
+	\]
+	\textbf{Variables:} $P$ = presi\'on de extrusi\'on (MPa); $K_x$ = factor de
+	forma de la secci\'on (adimensional; para matriz circular el ejercicio utiliza
+	$K_x=1$); $\overline{Y}_f$ = esfuerzo de fluencia promedio del material (MPa);
+	$\varepsilon_x$ = deformaci\'on real de extrusi\'on (adimensional). Esta forma
+	corresponde al ejercicio simplificado sin fricci\'on en el contenedor y sin
+	correcci\'on de fricci\'on del dado.
+\end{formu}
+
+\begin{formu}[15. Factor de forma de la secci\'on extruida]
+	\[
+		K_x=0.98+0.02\left(\frac{C_x}{C_c}\right)^{2.25}
+	\]
+	\textbf{Variables:} $K_x$ = factor de forma (adimensional); $C_x$ =
+	per\'imetro real de la secci\'on extruida (mm); $C_c$ = per\'imetro de un
+	c\'irculo con la misma \ area final (mm). Para calcular $C_c$:
+	\[
+		D_{eq}=\sqrt{\frac{4A_f}{\pi}},\qquad C_c=\pi D_{eq}
+	\]
+	$D_{eq}$ = di\'ametro del c\'irculo equivalente (mm); $A_f$ = \ area de la
+	secci\'on final (mm$^2$).
+\end{formu}
+
+\begin{formu}[16. Ecuaci\'on de Johnson para extrusi\'on directa]
+	\[
+		P=\overline{Y}_f\left[\left(1+\frac{\mu_d}{\tan\alpha}\right)\ln R_x
+			+\frac{4\mu L_0}{D_0}\right]
+	\]
+	\begin{itemize}
+		\item $P$: presi\'on de extrusi\'on (MPa).
+		\item $\overline{Y}_f$: esfuerzo de fluencia promedio del material (MPa).
+		\item $\mu_d$: coeficiente de fricci\'on entre el dado y el material
+		      (adimensional).
+		\item $\alpha$: semi\'angulo del dado (grados o radianes, seg\'un la
+		      calculadora).
+		\item $R_x$: relaci\'on de extrusi\'on (adimensional).
+		\item $\mu$: coeficiente de fricci\'on entre el contenedor y el lingote
+		      (adimensional).
+		\item $L_0$: longitud inicial del lingote dentro del contenedor (mm).
+		\item $D_0$: di\'ametro inicial del lingote (mm).
+	\end{itemize}
+	La fuerza inicial del pist\'on se calcula con:
+	\[
+		F=P A_0,\qquad A_0=\frac{\pi D_0^2}{4}
+	\]
+	$F$ = fuerza del pist\'on (N); $A_0$ = \ area inicial del lingote (mm$^2$). Si
+	$P$ est\'a en MPa y $A_0$ en mm$^2$, $F$ se obtiene en newtons.
+\end{formu}
+
+\subsection{Estirado o trefilado de alambre}
+\begin{formu}[17. Reducci\'on de \ area y deformaci\'on real]
+	\[
+		A_0=\frac{\pi d_0^2}{4},\qquad A_f=\frac{\pi d_f^2}{4}
+	\]
+	\[
+		r=\frac{A_0-A_f}{A_0}=1-\frac{A_f}{A_0}
+		\qquad\qquad
+		\varepsilon_d=\ln\left(\frac{A_0}{A_f}\right)
+	\]
+	\textbf{Variables:} $A_0$, $A_f$ = \ areas inicial y final del alambre
+	(mm$^2$); $d_0$, $d_f$ = di\'ametros inicial y final (mm); $r$ = reducci\'on
+	fraccional de \ area (adimensional, multiplicar por 100 para porcentaje);
+	$\varepsilon_d$ = deformaci\'on real de trefilado (adimensional).
+\end{formu}
+
+\begin{formu}[18. Esfuerzo de trefilado -- expresi\'on simplificada de
+		Avitzur/Sachs]
+	\[
+		\sigma_d=\overline{Y}_f\left(1+\frac{\mu}{\tan\alpha}\right)
+		\ln\left(\frac{A_0}{A_f}\right)\phi
+	\]
+	\textbf{Variables:} $\sigma_d$ = esfuerzo de trefilado requerido (MPa);
+	$\overline{Y}_f$ = esfuerzo de fluencia promedio del material (MPa); $\mu$ =
+	coeficiente de fricci\'on entre el alambre y el dado (adimensional); $\alpha$
+	=
+	semi\'angulo del dado; $A_0$, $A_f$ = \ areas inicial y final (mm$^2$); $\phi$
+	=
+	factor de trabajo redundante (adimensional; en el ejemplo se adopta
+	aproximadamente $1.05$).
+
+	Para evaluar si existe riesgo de rotura, se compara $\sigma_d$ con el l\'imite
+	el\'astico a tracci\'on $\sigma_{\max}$ del alambre: si $\sigma_d$ es menor
+	que
+	dicho l\'imite, el criterio del ejercicio indica que no ocurre rotura.
+\end{formu}
+
+
+\section{Semana 11: Procesos de chapa}
+
+\subsection{Punzonado y corte}
+
+\begin{formu}[1. Espesor máximo de chapa indicado en función del punzón]
+	\[
+		e_{\max}=\frac{d}{2}
+	\]
+	\begin{itemize}
+		\item $e_{\max}$: espesor máximo de chapa indicado por la relación (mm).
+		\item $d$: diámetro del punzón (mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[2. Resistencia al corte aproximada]
+	\[
+		\sigma_t\approx(0.75\text{--}0.80)\,\sigma_r
+	\]
+	\begin{itemize}
+		\item $\sigma_t$: resistencia del material al corte o cizallamiento (MPa o
+		      N/mm$^2$).
+		\item $\sigma_r$: resistencia a la rotura por tracción del material (MPa o
+		      N/mm$^2$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[3. Fuerza o esfuerzo cortante total necesario]
+	\[
+		Q=p\,s\,\sigma_t
+	\]
+	\begin{itemize}
+		\item $Q$: fuerza o esfuerzo cortante total requerido (N, si se usan
+		      unidades SI coherentes).
+		\item $p$: perímetro total de la figura que se va a cortar (mm o m).
+		\item $s$: espesor de la chapa (mm o m).
+		\item $\sigma_t$: resistencia del material al corte (N/mm$^2$ o Pa).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[4. Fuerza máxima de corte -- ejercicio resuelto]
+	\[
+		F_{\max}=L\,t\,\tau_u
+	\]
+	\begin{itemize}
+		\item $F_{\max}$: fuerza máxima de corte (N).
+		\item $L$: longitud total del contorno de corte (m o mm).
+		\item $t$: espesor de la chapa (m o mm).
+		\item $\tau_u$: resistencia última al corte del material (Pa o N/mm$^2$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[5. Energía aproximada de corte -- ejercicio resuelto]
+	La energía absorbida se aproxima mediante el área bajo la curva
+	fuerza--penetración. El ejercicio adopta una penetración efectiva hasta la
+	fractura igual al 60\% del espesor y aproxima el área como un triángulo:
+	\[
+		h_f=0.6t
+		\qquad\qquad
+		E\approx\frac{1}{2}F_{\max}h_f
+	\]
+	\begin{itemize}
+		\item $E$: energía absorbida durante el corte (J).
+		\item $h_f$: penetración efectiva del punzón hasta la fractura (m o mm).
+		\item $F_{\max}$: fuerza máxima de corte (N).
+		\item $t$: espesor de la chapa (misma unidad de longitud que $h_f$).
+	\end{itemize}
+\end{formu}
+
+\subsection{Doblado y curvado}
+
+\begin{formu}[6. Posición aproximada de la línea neutra]
+	\[
+		y=0.4\,t
+	\]
+	\begin{itemize}
+		\item $y$: distancia desde la cara interior hasta la posición aproximada de
+		      la línea neutra (mm).
+		\item $t$: espesor de la chapa (mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[7. Parámetro de recuperación elástica]
+	\[
+		\beta=\frac{R_i\,Y}{E\,t}
+	\]
+	\begin{itemize}
+		\item $\beta$: parámetro adimensional de recuperación elástica.
+		\item $R_i$: radio interior inicial durante el doblado (mm o m).
+		\item $Y$: límite de fluencia efectivo del material (MPa o Pa).
+		\item $E$: módulo de elasticidad del material (en las mismas unidades de
+		      esfuerzo que $Y$).
+		\item $t$: espesor de la chapa (misma unidad de longitud que $R_i$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[8. Relación de radios de Purdon / Schroeder]
+	\[
+		\frac{R_i}{R_f}=4\beta^3-3\beta+1
+		\qquad\Longrightarrow\qquad
+		R_f=\frac{R_i}{4\beta^3-3\beta+1}
+	\]
+	\begin{itemize}
+		\item $R_i$: radio interior inicial durante el doblado (mm o m).
+		\item $R_f$: radio interior final después de retirar la carga (misma unidad
+		      que $R_i$).
+		\item $\beta$: parámetro adimensional de recuperación elástica, calculado
+		      con la fórmula anterior.
+	\end{itemize}
+	Al descargar la pieza, el radio interior final es ligeramente mayor que el
+	radio interior durante el doblado.
+\end{formu}
+
+\begin{formu}[9. Ángulo final después de la recuperación elástica]
+	\[
+		\theta_f\left(R_f+\frac{t}{2}\right)
+		=\theta_m\left(R_i+\frac{t}{2}\right)
+	\]
+	\[
+		\theta_f=\theta_m\frac{R_i+t/2}{R_f+t/2}
+		\qquad\qquad
+		\Delta\theta=\theta_m-\theta_f
+	\]
+	\begin{itemize}
+		\item $\theta_m$: ángulo impuesto por la matriz durante el doblado (grados o radianes).
+		\item $\theta_f$: ángulo final de la pieza después de descargarla.
+		\item $\Delta\theta$: recuperación elástica angular.
+		\item $R_i$, $R_f$: radios interiores inicial y final (mm o m).
+		\item $t$: espesor de la chapa (misma unidad que los radios).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[10. Fuerza máxima de doblado en matriz en V]
+	\[
+		F_{\mathrm{bend}}=
+		\frac{k_{bf}\,UTS\,W\,t^2}{D}
+	\]
+	\begin{itemize}
+		\item $F_{\mathrm{bend}}$: fuerza máxima de doblado (N).
+		\item $k_{bf}$: factor de geometría de la matriz; el ejercicio adopta $1.33$ para una matriz en V libre.
+		\item $UTS$: resistencia última a la tracción del material (Pa o N/mm$^2$).
+		\item $W$: ancho de la chapa (m o mm).
+		\item $t$: espesor de la chapa (m o mm).
+		\item $D$: abertura de la matriz en V (m o mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[11. Diámetro mínimo de arrollamiento]
+	\[
+		d_i=1.5\,s
+	\]
+	\begin{itemize}
+		\item $d_i$: diámetro mínimo realizable para el ojal o arrollamiento (mm).
+		\item $s$: espesor de la chapa (mm).
+	\end{itemize}
+\end{formu}
+
+\subsection{Embutido}
+
+\begin{formu}[12. Área del fondo y área de la pared de una copa cilíndrica]
+	\[
+		A_{\mathrm{fondo}}=\frac{\pi D_f^2}{4}
+		\qquad\qquad
+		A_{\mathrm{pared}}=\pi D_fh
+	\]
+	\[
+		A_{\mathrm{total}}=A_{\mathrm{fondo}}+A_{\mathrm{pared}}
+		=\frac{\pi D_f^2}{4}+\pi D_fh
+	\]
+	\begin{itemize}
+		\item $A_{\mathrm{fondo}}$: área del fondo circular (mm$^2$ o m$^2$).
+		\item $A_{\mathrm{pared}}$: área lateral de la pared cilíndrica (mm$^2$ o
+		      m$^2$).
+		\item $A_{\mathrm{total}}$: área desarrollada total de la copa (mm$^2$ o
+		      m$^2$).
+		\item $D_f$: diámetro final de la copa (mm o m).
+		\item $h$: altura de la copa (mm o m).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[13. Diámetro inicial del disco por conservación de área]
+	\[
+		\frac{\pi D_0^2}{4}
+		=\frac{\pi D_f^2}{4}+\pi D_fh
+		\qquad\Longrightarrow\qquad
+		D_0=\sqrt{D_f^2+4D_fh}
+	\]
+	\begin{itemize}
+		\item $D_0$: diámetro inicial del disco plano (mm o m).
+		\item $D_f$: diámetro final de la copa (mm o m).
+		\item $h$: altura final de la copa (mm o m).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[14. Relación de embutido -- \textit{Drawing Ratio}]
+	\[
+		DR=\frac{D_0}{D_f}
+	\]
+	\begin{itemize}
+		\item $DR$: relación de embutido (adimensional).
+		\item $D_0$: diámetro inicial del disco (mm o m).
+		\item $D_f$: diámetro final de la copa (misma unidad que $D_0$).
+	\end{itemize}
+	En el ejercicio se indica que, para aceros comunes, una relación máxima típica
+	de una sola pasada es aproximadamente $DR_{\max}\approx 2.0$--$2.2$. Es un
+	valor
+	orientativo.
+\end{formu}
+
+\begin{formu}[15. Fuerza máxima de embutido -- expresión de Siebel y Beisswenger]
+	\[
+		F_{\max}=\pi D_f\,t\,UTS
+		\left(\frac{D_0}{D_f}-0.7\right)
+	\]
+	\begin{itemize}
+		\item $F_{\max}$: fuerza máxima estimada de embutido (N).
+		\item $D_f$: diámetro final de la copa (m o mm).
+		\item $t$: espesor de la chapa (m o mm).
+		\item $UTS$: resistencia última a la tracción del material (Pa o N/mm$^2$).
+		\item $D_0$: diámetro inicial del disco (misma unidad que $D_f$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[16. Área efectiva de la brida bajo el pisador]
+	\[
+		A_{\mathrm{brida}}=\frac{\pi}{4}
+		\left(D_0^2-D_{\mathrm{matriz}}^2\right)
+	\]
+	\begin{itemize}
+		\item $A_{\mathrm{brida}}$: área de chapa sometida al pisador (m$^2$ o
+		      mm$^2$).
+		\item $D_0$: diámetro inicial del disco (m o mm).
+		\item $D_{\mathrm{matriz}}$: diámetro de la abertura de la matriz (misma
+		      unidad que $D_0$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[17. Fuerza del pisador]
+	\[
+		F_h=p\,A_{\mathrm{brida}}
+	\]
+	\begin{itemize}
+		\item $F_h$: fuerza total aplicada por el pisador (N).
+		\item $p$: presión específica de sujeción (Pa o N/mm$^2$).
+		\item $A_{\mathrm{brida}}$: área efectiva de la brida (m$^2$ o mm$^2$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[18. Diámetro de la matriz para el embutido]
+	\[
+		D_{\mathrm{matriz}}\approx D_p+2t+\text{juego}
+	\]
+	\begin{itemize}
+		\item $D_{\mathrm{matriz}}$: diámetro de la abertura de la matriz (mm).
+		\item $D_p$: diámetro del punzón de embutido (mm).
+		\item $t$: espesor de la chapa (mm).
+		\item $\text{juego}$: holgura diametral adicional considerada entre punzón y
+		      matriz (mm).
+	\end{itemize}
+\end{formu}
+
+\section{Semana 12: }
+
+
+\end{document}
