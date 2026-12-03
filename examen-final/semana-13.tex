@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 13: Fundición
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=2.05cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\definecolor{azulclaro}{RGB}{235,242,251}
+
+\titleformat{\section}{\Large\bfseries\color{azulprin}}{\thesection.}{0.6em}{}[\color{azulprin}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{azulprin}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rojoprin}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Procesos de Manufactura}
+\fancyhead[R]{\small Semana 13 -- Fundición}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Cajas de estudio y formulario
+\newtcolorbox{formu}[1][]{enhanced,breakable,
+  colback=yellow!12,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{defi}[1][]{enhanced,breakable,
+  colback=blue!4,colframe=azulprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,breakable,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\ud}[1]{\,\mathrm{#1}}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 13: Fundición}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{defi}[Idea central]
+	La \textbf{fundición} es un proceso de manufactura en el que se vierte metal
+	fundido dentro de un molde que contiene una cavidad con la geometria de la
+	pieza
+	deseada. El metal se enfria y solidifica, y luego se retira la pieza del
+	molde.
+	Es especialmente útil para fabricar geometrías complejas, cavidades internas y
+	componentes de gran tamaño.
+\end{defi}
+
+% =====================================================================
+\section{Fundamentos del proceso de fundición}
+% =====================================================================
+
+\subsection{Etapas generales}
+El proceso de fundición comprende tres etapas fundamentales:
+\begin{enumerate}
+	\item \textbf{Vaciado:} el metal fundido se introduce en la cavidad del molde.
+	\item \textbf{Solidificación y enfriamiento:} el metal pierde calor, cambia de estado y adquiere la forma de la cavidad.
+	\item \textbf{Extraccion:} se retira la pieza del molde. Dependiendo del proceso, el molde puede romperse o abrirse para extraerla.
+\end{enumerate}
+
+\subsection{Productos tipicos}
+Entre los productos que se fabrican mediante fundición se encuentran:
+\begin{itemize}
+	\item Impulsores y carcasas de bombas.
+	\item Valvulas y componentes mecanicos.
+	\item Bloques de motor.
+	\item Bases de máquinas herramientas.
+	\item Componentes de maquinaria y piezas con geometrías complejas.
+\end{itemize}
+
+\subsection{Ventajas y desventajas}
+\begin{center}
+	\small
+	\begin{tabularx}{0.98\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Ventajas}                                                          &
+		\textbf{Desventajas y limitaciones}
+		\\
+		\midrule
+		Permite obtener formas complejas y cavidades internas o secciones huecas.  & Existe una gran variedad de procesos, cada uno con limitaciones y riesgos específicos. \\
+		Permite fabricar piezas muy grandes en una sola pieza.                     & El proceso debe seleccionarse y diseñarse según los requisitos del componente.         \\
+		Puede utilizar materiales que son difíciles de procesar por otros métodos. & La manipulacion de metal fundido implica riesgos para la seguridad.                    \\
+		Presenta una alta utilización del material.                                & Puede generar problemas ambientales.                                                   \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\begin{aviso}[Idea clave]
+	La fundición no es un unico procedimiento. La selección del proceso depende de la geometria, el material, el tamaño, la precisión, el acabado superficial, la cantidad a producir, el costo y las condiciones de fabricación.
+\end{aviso}
+
+% =====================================================================
+\section{Clasificacion de los procesos de fundición}
+% =====================================================================
+
+La presentacion organiza los procesos en tres grandes grupos, según el tipo de molde y de modelo empleado:
+
+\subsection{Molde desechable y modelo permanente}
+El modelo se conserva y puede utilizarse para fabricar otros moldes, pero el molde se destruye para extraer la pieza.
+\begin{itemize}
+	\item Fundición en arena.
+	\item Moldeo en cáscara.
+	\item Fundición en molde de yeso.
+	\item Fundición en molde cerámico.
+\end{itemize}
+
+\subsection{Molde y modelo desechables}
+Tanto el modelo como el molde se eliminan durante el proceso.
+\begin{itemize}
+	\item Fundición de modelo evaporable, también conocida como espuma pérdida o poliestireno expandido.
+	\item Fundición por revestimiento, que utiliza un modelo de cera.
+\end{itemize}
+
+\subsection{Molde permanente}
+El molde se reutiliza en la fabricación de varias piezas.
+\begin{itemize}
+	\item Fundición en molde permanente.
+	\item Fundición al vacio.
+	\item Fundición hueca por escurrimiento.
+	\item Fundición a presión o en dado.
+	\item Fundición centrifuga.
+	\item Fundición por dado impresor y formado de metal semisolido.
+	\item Operaciones de fundición con molde compuesto.
+\end{itemize}
+
+% =====================================================================
+\section{Moldes y fundición en arena}
+% =====================================================================
+
+\subsection{Moldes de fundición}
+El molde contiene una cavidad cuya configuración geométrica determina la forma
+de la pieza fundida. Sus especificaciones dependen del metal que se va a
+utilizar y del proceso seleccionado. Los moldes pueden fabricarse con arena,
+yeso, cerámica o metal.
+
+\textbf{Según su configuración:}
+\begin{itemize}
+	\item \textbf{Molde abierto:} la cavidad queda expuesta y el metal se vierte directamente en ella.
+	\item \textbf{Molde cerrado:} la cavidad se encuentra dentro de un conjunto de
+	      secciones ensambladas; incorpora canales para conducir el metal y, cuando se
+	      requiere, corazones para formar cavidades internas.
+\end{itemize}
+
+\subsection{Fundición en arena: secuencia del proceso}
+La fundición en arena consiste en vaciar metal fundido en un molde de arena,
+permitir su solidificación y romper posteriormente el molde para retirar la
+pieza. La secuencia general es:
+\begin{enumerate}
+	\item Preparar la arena y fabricar el molde usando un modelo.
+	\item Fabricar y colocar los corazones cuando la pieza requiera cavidades
+	      internas.
+	\item Incorporar el sistema de alimentacion y cerrar el molde.
+	\item Retirar el modelo, dejando la cavidad con la geometria deseada.
+	\item Fundir el metal y verterlo dentro del molde.
+	\item Dejar que el metal se solidifique y enfrie.
+	\item Romper el molde, retirar la pieza, limpiar e inspeccionar la fundición.
+	\item Aplicar tratamiento térmico cuando sea necesario para mejorar las propiedades metalúrgicas.
+\end{enumerate}
+
+\subsection{Tipos de moldes de arena}
+\begin{itemize}
+	\item \textbf{Arena verde:} es el tipo más común y económico. Se prepara con
+	      arena, arcilla y agua; puede reutilizarse.
+	\item \textbf{Caja fría:} utiliza mezclas de aglutinantes organicos e
+	      inorganicos. Los moldes son más costosos, pero permiten obtener mayor precisión.
+	\item \textbf{No cocido:} se mezcla arena con una resina sintetica líquida; la
+	      mezcla se endurece a temperatura ambiente.
+\end{itemize}
+
+\subsection{Elementos del molde de arena}
+Los componentes principales que se identifican en el esquema de la presentacion son:
+\begin{itemize}
+	\item \textbf{Copa de vaciado:} recibe el metal desde la cuchara y facilita su entrada al sistema.
+	\item \textbf{Bebedero:} canal vertical que conduce el metal hacia el interior
+	      del molde.
+	\item \textbf{Distribuidor o canal:} lleva el metal desde el bebedero hasta las compuertas.
+	\item \textbf{Compuerta:} comunica el sistema de alimentacion con la cavidad.
+	\item \textbf{Cavidad del molde:} espacio que define la forma externa de la
+	      pieza.
+	\item \textbf{Corazon:} elemento, generalmente de arena, que genera huecos o
+	      superficies internas.
+	\item \textbf{Mazarota:} reserva de metal líquido que alimenta la pieza durante la solidificación y compensa la contracción.
+	\item \textbf{Respiradero:} permite la salida de gases del molde.
+	\item \textbf{Molde superior e inferior:} partes que se ensamblan a lo largo
+	      de la línea de partición.
+\end{itemize}
+
+\begin{defi}[Funcion de la mazarota]
+	La mazarota actúa como depósito de metal líquido. Debe permanecer líquida
+	durante más tiempo que la pieza para suministrar metal mientras esta se contrae
+	durante la solidificación. Por eso, su diseño se relaciona con el tiempo de
+	solidificación y con la relación entre volumen y área superficial.
+\end{defi}
+
+\subsection{Modelos para fundición en arena}
+Los modelos se utilizan para dar forma a la mezcla de arena y definir la
+geometria externa de la pieza. Pueden fabricarse de madera, plástico o metal. La
+selección depende del tamaño y forma de la pieza, precisión dimensional
+requerida, cantidad de piezas a producir y proceso de moldeo.
+
+\textbf{Tipos de modelos presentados:}
+\begin{itemize}
+	\item \textbf{Modelo de una pieza o sólido:} de bajo costo; adecuado para formas simples y cantidades pequeñas. Frecuentemente se fabrica de madera.
+	\item \textbf{Modelo dividido:} consta de dos partes y se emplea en formas más complicadas.
+	\item \textbf{Modelo de placa bipartida:} las dos mitades de uno o varios modelos se fijan a lados opuestos de una misma placa; es un tipo común de modelo montado.
+	\item \textbf{Modelo para semimoldes superior e inferior:} se utiliza para
+	      conformar por separado las dos mitades del molde.
+\end{itemize}
+
+El \textbf{corazon} se coloca dentro de la cavidad del molde para formar espacios internos. Puede requerir sujetadores para mantener su posición durante el vaciado.
+
+% =====================================================================
+\section{Calentamiento y vertido del metal}
+% =====================================================================
+
+\subsection{Calentamiento del metal}
+El metal debe calentarse por encima de su punto de fusion y luego verterse en la
+cavidad del molde para que pueda llenarla antes de solidificarse.
+
+\textbf{Hornos mencionados en la presentacion:}
+\begin{itemize}
+	\item \textbf{Cubilote.}
+	\item \textbf{Horno de combustión directa.}
+	\item \textbf{Horno de crisol:} puede ser móvil, estacionario o basculante.
+	\item \textbf{Horno de arco electrico.}
+	\item \textbf{Horno de induccion.}
+\end{itemize}
+
+La selección del horno depende de la aleación que se fundirá, las temperaturas
+de fusion y vaciado, la capacidad requerida, los costos y las consideraciones
+ambientales.
+
+\subsection{Factores que afectan el vertido}
+\begin{itemize}
+	\item \textbf{Temperatura de vertido:} temperatura que tiene el metal fundido cuando se introduce al molde.
+	\item \textbf{Velocidad de vertido:} tasa volumétrica a la que el metal fundido entra al molde. Si es demasiado baja, el metal puede enfriarse y solidificarse antes de llenar la cavidad. Si es demasiado alta, aumenta el problema de turbulencia.
+	\item \textbf{Turbulencia:} variaciones en la magnitud y dirección de la velocidad del fluido. Puede dificultar el llenado y favorecer defectos asociados al flujo inestable.
+\end{itemize}
+
+\subsection{Analisis de ingenieria del vertido}
+La presentacion utiliza el teorema de Bernoulli para relacionar altura, presión, velocidad y pérdidas de energia entre dos puntos del flujo. Para estimar la velocidad del metal en la base del bebedero, emplea una forma simplificada asociada a la altura de metal disponible.
+
+La ley de continuidad indica que el gasto volumétrico se conserva a lo largo del flujo: cuando el área de la sección cambia, la velocidad cambia en sentido contrario para mantener constante el caudal.
+
+\subsection{Ejemplo de velocidad, caudal y tiempo de llenado}
+La presentacion plantea un bebedero de 20 cm de longitud, con área transversal de 2.5 cm$^2$ en la base, que alimenta una cavidad de 1560 cm$^3$. Utilizando la gravedad de 981 cm/s$^2$, se obtienen los siguientes resultados:
+\begin{itemize}
+	\item Velocidad del metal en la base del bebedero: \textbf{198.1 cm/s}.
+	\item Gasto volumétrico: \textbf{495 cm$^3$/s}.
+	\item Tiempo de llenado del molde: \textbf{3.2 s}.
+\end{itemize}
+El ejemplo ilustra que el tiempo de llenado depende del volumen de la cavidad y del caudal disponible. Un llenado demasiado lento puede provocar solidificación prematura; un flujo excesivamente rápido puede generar turbulencia.
+
+% =====================================================================
+\section{Solidificación y contracción}
+% =====================================================================
+
+\subsection{Proceso de solidificación}
+Despues del vaciado, el metal atraviesa una secuencia de cambios durante la solidificación y el enfriamiento hasta alcanzar la temperatura ambiente. Estos cambios determinan el tamaño, la forma, la uniformidad y la composición química de los granos; por lo tanto, influyen en las propiedades generales de la pieza fundida.
+
+Los factores que afectan la solidificación incluyen:
+\begin{itemize}
+	\item Tipo de metal o aleación.
+	\item Propiedades térmicas del metal y del molde.
+	\item Relación geométrica entre volumen y área superficial de la pieza.
+	\item Forma y dimensiones del molde.
+\end{itemize}
+
+\subsection{Curva de enfriamiento de un metal puro}
+Un metal puro se solidifica a una temperatura constante, igual a su punto de
+fusion. La curva de enfriamiento permite distinguir:
+\begin{itemize}
+	\item \textbf{Enfriamiento del líquido:} el metal desciende desde la
+	      temperatura de vertido hasta la temperatura de solidificación.
+	\item \textbf{Tiempo local de solidificación:} periodo durante el cual se libera hacia el molde el calor latente de fusion y el metal cambia de estado.
+	\item \textbf{Enfriamiento del sólido:} una vez completada la solidificación,
+	      la temperatura de la pieza disminuye hasta acercarse a la temperatura ambiente.
+\end{itemize}
+El \textbf{tiempo total de solidificación} se mide desde el vaciado hasta que la pieza completa su solidificación.
+
+\subsection{Regla de Chvorinov}
+El tiempo total de solidificación depende del tamaño y de la forma de la pieza.
+La presentacion introduce la regla de Chvorinov, que relaciona ese tiempo con la
+razón entre el volumen del fundido y su área superficial. Para una misma
+condición de molde, una pieza con mayor razón volumen/área tiende a
+solidificarse más lentamente que otra con una razón menor.
+
+\begin{aviso}[Interpretacion importante]
+	Si dos piezas se fabrican con el mismo metal y bajo condiciones de molde
+	comparables, la que tenga mayor relación volumen/área normalmente presentara un
+	tiempo de solidificación mayor. Este principio se utiliza para diseñar la
+	mazarota de modo que solidifique después que la pieza.
+\end{aviso}
+
+\subsection{Contraccion durante el enfriamiento}
+La contracción ocurre en tres etapas:
+\begin{enumerate}
+	\item \textbf{Contraccion líquida:} sucede mientras el metal se enfria antes de comenzar a solidificarse.
+	\item \textbf{Contraccion por solidificación:} ocurre durante el cambio de fase de líquido a sólido.
+	\item \textbf{Contraccion térmica del sólido:} se produce después de la
+	      solidificación, mientras la pieza continua enfriandose hasta la temperatura
+	      ambiente.
+\end{enumerate}
+La mazarota ayuda a compensar la falta de metal causada por la contracción
+durante la solidificación.
+
+\subsection{Estructura de grano: dendritas}
+Durante la solidificación pueden formarse cristales metalicos con una estructura
+ramificada similar a un árbol, denominada \textbf{dendrita}. La presentacion
+muestra tres morfologías:
+\begin{itemize}
+	\item Dendritas columnares.
+	\item Dendritas equiaxiales.
+	\item Estructuras no dendriticas.
+\end{itemize}
+También compara estructuras de metales puros, aleaciones con solución sólida y estructuras obtenidas mediante agentes de nucleación. La forma y distribución de los granos se relacionan con las condiciones de solidificación y afectan las propiedades de la pieza.
+
+\subsection{Ejemplo de diseño de una mazarota}
+Se considera una placa de acero de 7.5 cm $\times$ 12.5 cm $\times$ 2 cm, cuyo tiempo total de solidificación observado es de 1.6 min. Se desea diseñar una mazarota cilíndrica con relación diámetro/altura igual a uno, de modo que su tiempo de solidificación sea 2 min.
+
+El procedimiento del ejemplo consiste en:
+\begin{enumerate}
+	\item Determinar la relación volumen/área de la placa, que resulta
+	      aproximadamente \textbf{0.7 cm}.
+	\item Obtener la constante del molde a partir del tiempo de solidificación conocido de la placa. El ejemplo obtiene \textbf{3.26 min/cm$^2$} para el exponente utilizado.
+	\item Expresar el volumen y el área superficial de la mazarota cilíndrica en
+	      función de su diámetro y altura.
+	\item Aplicar la condición diámetro igual a altura y determinar la dimensión que proporciona el tiempo de solidificación requerido.
+\end{enumerate}
+El resultado es una mazarota de aproximadamente \textbf{4.7 cm de diámetro y 4.7
+	cm de altura}. La presentacion señala que es deseable minimizar el volumen de
+metal de la mazarota y maximizar su relación volumen/área tanto como sea
+posible.
+
+% =====================================================================
+\section{Otros procesos de fundición}
+% =====================================================================
+
+\subsection{Moldeo en cáscara}
+En el moldeo en cáscara, el molde es una cáscara delgada fabricada con arena y mantenida en cohesión mediante un aglutinante de resina termofija. La pared del molde es mucho más delgada que la de un molde de arena convencional.
+
+\subsection{Modelo evaporable o espuma pérdida}
+Utiliza un modelo de poliestireno expandido que se evapora cuando entra en contacto con el metal fundido. Al desaparecer el modelo, el metal ocupa el espacio y forma la pieza. También se conoce como fundición de espuma pérdida o de molde lleno. La presentacion destaca su importancia para metales ferrosos y no ferrosos, especialmente en la industria automotriz.
+
+\subsection{Fundición por revestimiento}
+Se fabrica un modelo de cera y se recubre completamente con un material
+refractario para formar el molde. Posteriormente, se derrite y retira la cera
+antes de introducir el metal fundido. Es un proceso de precisión que permite
+obtener fundiciones de gran exactitud y geometrías complejas.
+
+\subsection{Fundición en dado o a presión}
+También conocida como inyección de metales. Consiste en forzar el metal fundido a alta presión dentro de una cavidad de molde. La presentacion señala aplicaciones en carcasas para componentes de transmisión, máquinas y aparatos de oficina y herramientas manuales.
+
+\textbf{Características:}
+\begin{itemize}
+	\item Puede fabricar piezas desde menos de 90 g hasta alrededor de 25 kg.
+	\item El costo del equipo es alto, mientras que el costo de mano de obra es bajo.
+	\item Se divide en fundición a presión de \textbf{cámara caliente} y de \textbf{cámara fría}.
+\end{itemize}
+
+\subsection{Fundición centrifuga}
+Se utiliza para fabricar componentes con eje de rotación, como tubos, casquillos
+y anillos. El eje de rotación del molde puede ser horizontal o vertical; la
+presentacion indica que la configuración horizontal es la más común.
+
+\begin{defi}[Comparacion rápida de procesos]
+	\begin{itemize}
+		\item \textbf{Arena:} molde desechable, versatilidad y bajo costo de herramental; suele requerir limpieza y acabado posterior.
+		\item \textbf{Cáscara:} molde delgado de arena con resina; permite buena precisión y acabado, pero limita el tamaño y requiere equipo y modelos costosos.
+		\item \textbf{Modelo evaporable:} permite geometrías complejas y no requiere extraer el modelo antes del vaciado; el modelo tiene baja resistencia y puede resultar costoso en series pequeñas.
+		\item \textbf{Yeso:} útil para piezas de formas intrincadas, buena tolerancia
+		      y acabado; limitado principalmente a metales no ferrosos y tamaños moderados.
+		\item \textbf{Ceramico:} permite formas intrincadas y tolerancias cerradas; se limita por tamaño y tiempo de fabricación del molde.
+		\item \textbf{Revestimiento:} gran precisión y excelente acabado, pero el
+		      modelo, el molde y la mano de obra son costosos.
+		\item \textbf{Molde permanente:} buen acabado, tolerancia y capacidad
+		      productiva; el molde es costoso y limita tamaño y complejidad.
+		\item \textbf{A presión:} excelente precisión y acabado, con alta
+		      productividad; el costo de la matriz es elevado y suele limitarse a
+		      metales no
+		      ferrosos.
+		\item \textbf{Centrifuga:} adecuada para piezas grandes, cilíndricas o
+		      tubulares; requiere equipo costoso y limita la geometría.
+	\end{itemize}
+\end{defi}
+
+% =====================================================================
+\section{Materiales para fundición}
+% =====================================================================
+
+La presentacion distingue aleaciones ferrosas y no ferrosas:
+
+\subsection{Aleaciones ferrosas}
+\begin{itemize}
+	\item \textbf{Hierro fundido.}
+	\item \textbf{Acero.}
+\end{itemize}
+
+\subsection{Aleaciones no ferrosas}
+\begin{itemize}
+	\item \textbf{Aluminio:} bajo peso, resistencia amplia y facilidad de maquinado.
+	\item \textbf{Magnesio:} es el más ligero de los metales de fundición mencionados; se destaca su relación resistencia/peso y rigidez/peso.
+	\item \textbf{Cobre:} resistente a la corrosión, apariencia atractiva y costo
+	      elevado.
+	\item \textbf{Estaño:} fácil de fundir y con buena resistencia a la corrosión,
+	      aunque presenta baja resistencia mecánica.
+	\item \textbf{Zinc:} utilizado en fundición en dado; presenta bajo punto de fusión y buena fluidez, pero baja resistencia a la termofluencia.
+	\item \textbf{Niquel:} buena resistencia al calor y a la corrosión; apropiado para aplicaciones de alta temperatura, aunque no es fácil de fundir.
+\end{itemize}
+
+% =====================================================================
+\section{Consideraciones de diseño del producto}
+% =====================================================================
+
+El diseño debe facilitar la fabricación del molde, el flujo del metal y la extracción de la pieza, además de controlar defectos y operaciones posteriores.
+
+\begin{itemize}
+	\item \textbf{Simplicidad geométrica:} evitar complejidades innecesarias
+	      simplifica el molde, reduce la necesidad de corazones y mejora la resistencia de
+	      la fundición.
+	\item \textbf{Esquinas:} evitar esquinas y ángulos agudos. Se recomiendan
+	      biseles y radios de curvatura en esquinas internas para suavizar los cambios de
+	      dirección.
+	\item \textbf{Espesores de sección:} procurar espesores uniformes. Las zonas
+	      gruesas generan puntos calientes y pueden convertirse en ubicaciones probables
+	      de cavidades.
+	\item \textbf{Ángulos de salida o ahusamiento:} las superficies que se proyectan hacia el interior del molde deben incorporar un ángulo que facilite extraer el modelo.
+	\item \textbf{Uso de corazones:} pequeños cambios de diseño pueden reducir la
+	      cantidad de corazones necesarios.
+	\item \textbf{Tolerancias dimensionales:} la precisión alcanzable depende del proceso y del metal empleado.
+	\item \textbf{Acabado superficial:} depende del método de fundición. La
+	      presentación destaca mejores acabados en moldes de yeso, fundición por
+	      revestimiento y molde permanente, y acabados menos favorables en moldeo en
+	      cáscara.
+	\item \textbf{Tolerancias de maquinado:} si la fundición no alcanza las tolerancias requeridas, se mecanizan las superficies necesarias para obtener las dimensiones finales.
+\end{itemize}
+
+% =====================================================================
+\section{Puntos clave para el examen}
+% =====================================================================
+
+\begin{enumerate}
+	\item La fundición consiste en llenar un molde con metal fundido, permitir su solidificación y retirar la pieza.
+	\item La clasificación principal distingue molde desechable/modelo permanente,
+	      molde y modelo desechables, y molde permanente.
+	\item En fundición en arena deben reconocerse las funciones del bebedero, distribuidor, compuerta, corazón, mazarota y respiradero.
+	\item La velocidad de vertido debe ser suficiente para llenar la cavidad antes de la solidificación, pero sin generar turbulencia excesiva.
+	\item La ecuación de continuidad expresa la conservación del gasto volumétrico.
+	\item La regla de Chvorinov relaciona el tiempo de solidificación con la razón volumen/área.
+	\item La contracción ocurre en tres etapas: líquida, durante la solidificación y térmica del sólido.
+	\item La mazarota debe solidificarse después que la pieza para poder alimentarla.
+	\item Los procesos por revestimiento y por dado ofrecen buena precisión, pero tienen costos de utillaje más elevados.
+	\item Un diseño adecuado evita esquinas agudas, variaciones bruscas de espesor y complejidades innecesarias; cuando la fundición no alcanza la precisión requerida, se recurre al maquinado.
+\end{enumerate}
+
+
+
+\end{document}

@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% Resumen de estudio - Procesos de Manufactura
+% Semana 12: Soldadura
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=2.15cm}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\definecolor{azulprin}{RGB}{0,45,114}
+\definecolor{rojoprin}{RGB}{190,0,20}
+\definecolor{azulclaro}{RGB}{235,242,251}
+
+\titleformat{\section}{\Large\bfseries\color{azulprin}}{\thesection.}{0.6em}{}[\color{azulprin}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{azulprin}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rojoprin}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Procesos de Manufactura}
+\fancyhead[R]{\small Semana 12 -- Soldadura}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Cajas de estudio y formulario
+\newtcolorbox{formu}[1][]{enhanced,breakable,
+  colback=yellow!12,colframe=orange!80!black,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{defi}[1][]{enhanced,breakable,
+  colback=blue!4,colframe=azulprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{aviso}[1][]{enhanced,breakable,
+  colback=red!5,colframe=rojoprin,
+  fonttitle=\bfseries\small,title={#1},
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\ud}[1]{\,\mathrm{#1}}
+
+\title{\textbf{Procesos de Manufactura\\Resumen de la Semana 12: Soldadura}}
+\author{Resumen de estudio para examen}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{defi}[Idea central]
+	La \textbf{soldadura} reúne procesos de unión de materiales cuya energía puede
+	proceder de una llama termoquímica, de un arco eléctrico o del efecto Joule
+	por
+	resistencia eléctrica. Los procesos se diferencian por la fuente de calor, el
+	tipo de electrodo, la protección del baño fundido, el uso de material de
+	aportación y su productividad y calidad.
+\end{defi}
+
+% =====================================================================
+\section{Procesos termoquímicos}
+% =====================================================================
+
+\subsection{Soldadura oxiacetilénica}
+En la soldadura oxiacetilénica, la energía necesaria para la fusión proviene de
+la combustión de una mezcla de \textbf{oxígeno y acetileno} ($\mathrm{C_2H_2}$).
+Es un procedimiento manual en el que el material de aportación se suministra por
+separado.
+
+\textbf{Características principales:}
+\begin{itemize}
+	\item El proceso es manual y requiere que el operario controle el soplete y el material de aportación.
+	\item El material de aportación se incorpora por separado.
+	\item El control del calor aportado es limitado; por ello, la presentación lo
+	      relaciona con soldaduras de \textbf{baja responsabilidad}.
+	\item El equipo básico comprende botellas de oxígeno y acetileno, mangueras, soplete y material de aportación.
+\end{itemize}
+
+\subsection{Regiones de la llama}
+La llama se divide en tres zonas con funciones distintas:
+\begin{itemize}
+	\item \textbf{Dardo:} zona brillante donde ocurre la combustión.
+	\item \textbf{Zona reductora:} zona azul utilizada para realizar la soldadura.
+	\item \textbf{Penacho:} zona rosada que proporciona protección.
+\end{itemize}
+
+\subsection{Tipos de llama y aplicaciones indicadas}
+\begin{itemize}
+	\item \textbf{Neutra:} es la más utilizada; la presentación la asocia con
+	      aceros de bajo contenido de carbono.
+	\item \textbf{Reductora:} presenta una temperatura más baja y se utiliza para fundiciones.
+	\item \textbf{Oxidante:} es corta y alcanza temperaturas muy altas; se indica para latones.
+\end{itemize}
+
+\begin{aviso}[Para recordar]
+	En la soldadura oxiacetilénica, la fuente de energía es la combustión oxígeno--acetileno. No debe confundirse con los procesos de arco eléctrico, donde el calor se genera mediante un arco entre el electrodo y la pieza.
+\end{aviso}
+
+% =====================================================================
+\section{Procesos de arco eléctrico}
+% =====================================================================
+
+\subsection{Fundamento y cebado del arco}
+La energía se obtiene a partir de un arco eléctrico establecido entre un electrodo y la pieza. Para iniciar el arco, la presentación describe la siguiente secuencia:
+\begin{enumerate}
+	\item Contacto entre el electrodo y la pieza.
+	\item Circulación de una corriente elevada y emisión termoiónica.
+	\item Separación del electrodo respecto de la pieza.
+	\item Ionización del espacio entre ambos y formación de un canal de plasma
+	      conductor.
+	\item Mantenimiento del arco mediante el control de la distancia
+	      electrodo--pieza.
+\end{enumerate}
+
+El electrodo puede ser \textbf{permanente} o \textbf{consumible}. Asimismo,
+puede utilizarse un gas de protección \textbf{inerte}, como argón o helio, o
+\textbf{activo}, como dióxido de carbono ($\mathrm{CO_2}$).
+
+\subsection{Curvas características del arco y de la fuente}
+El arco y la fuente de energía presentan curvas características de tensión e intensidad. El \textbf{punto de trabajo} es la combinación de corriente ($I$) y tensión ($V$) correspondiente a la intersección de ambas curvas. Ese punto debe mantenerse durante la operación para conservar las condiciones de soldadura.
+
+La presentación compara fuentes de \textbf{intensidad constante} y de
+\textbf{tensión constante}. También muestra que la longitud del arco modifica su
+curva característica; por tanto, la regulación de la fuente influye en la
+estabilidad del proceso.
+
+\subsection{Influencia del tipo de corriente y de la polaridad}
+\textbf{Corriente continua (CC):}
+\begin{itemize}
+	\item \textbf{Polaridad directa:} una mayor parte del calor se dirige a la
+	      pieza; se obtiene buena penetración y un baño estrecho.
+	\item \textbf{Polaridad inversa:} una mayor parte del calor se dirige al electrodo; se obtiene menor penetración y un baño más ancho. La presentación también señala mayor inestabilidad del arco y un efecto limpiador de óxidos en el baño. Se indica como adecuada para electrodo consumible.
+\end{itemize}
+
+\textbf{Corriente alterna (CA):}
+\begin{itemize}
+	\item Durante el semiperiodo de polaridad directa, el electrodo se enfría y
+	      aumenta la penetración del baño.
+	\item Durante el semiperiodo de polaridad inversa, se produce el efecto de limpieza del baño.
+	\item La presentación señala que puede existir mayor inestabilidad del arco.
+\end{itemize}
+
+\subsection{Clasificación de los principales procesos de arco}
+La presentación distingue dos grandes grupos:
+\begin{itemize}
+	\item \textbf{Arco protegido por gas:} TIG (GTAW) y MIG/MAG (GMAW).
+	\item \textbf{Arco protegido por polvo decapante:} electrodo recubierto (SMAW) y arco sumergido (SAW).
+\end{itemize}
+
+% =====================================================================
+\section{Procesos de arco protegido por gas}
+% =====================================================================
+
+\subsection{Soldadura TIG (GTAW)}
+TIG significa \textit{Tungsten Inert Gas}. Utiliza un electrodo de
+\textbf{tungsteno no consumible} y un gas inerte de protección, normalmente
+argón o helio. El material de aportación, cuando se necesita, se añade mediante
+una varilla independiente.
+
+\textbf{Características y aplicaciones:}
+\begin{itemize}
+	\item Produce soldaduras de alta calidad y puede realizarse manualmente o
+	      mediante robot.
+	\item Generalmente trabaja con corriente continua y polaridad directa.
+	\item Para soldar aluminio se utiliza corriente alterna, con el objetivo de
+	      limpiar el baño de óxido de aluminio.
+	\item El electrodo tiene diámetro pequeño y punta afilada para focalizar el calor.
+	\item Permite soldar en distintas posiciones y tipos de junta, pero no resulta económico para espesores grandes.
+	\item Es típico en aluminio y aleaciones aeronáuticas cuando se requieren
+	      uniones de calidad.
+	\item La modalidad TIG pulsada se utiliza en automoción y en espesores
+	      pequeños.
+	\item Emplea una fuente de intensidad constante, que ofrece mayor estabilidad del arco ante variaciones de longitud.
+\end{itemize}
+
+\subsection{Soldadura MIG/MAG (GMAW)}
+En MIG/MAG, el electrodo es consumible y funciona también como \textbf{material de aportación}. Se suministra automáticamente en forma de hilo continuo.
+
+\textbf{Diferencia entre MIG y MAG:}
+\begin{itemize}
+	\item \textbf{MIG:} utiliza gas inerte, como argón o helio. La presentación lo
+	      relaciona con aceros de alta aleación y aleaciones de aluminio, cobre y níquel.
+	\item \textbf{MAG:} utiliza gas activo, como $\mathrm{CO_2}$, y se aplica a
+	      aceros al carbono y de baja aleación. El gas activo proporciona mayor
+	      penetración, pero también mayor riesgo de defectos.
+\end{itemize}
+
+Normalmente se utiliza corriente continua con polaridad inversa. Su rango de
+aplicación es amplio y generalista, aunque la presentación excluye las
+soldaduras de muy alta calidad, las de productividad muy elevada y las
+aplicaciones ocasionales.
+
+\subsubsection{Modos de transferencia del metal}
+\begin{itemize}
+	\item \textbf{Arco spray:} trabaja con intensidad alta, gran velocidad de
+	      depósito y fuerte penetración.
+	\item \textbf{Transferencia globular:} utiliza intensidad media, ofrece menor penetración y se asocia con superficies horizontales.
+	\item \textbf{Cortocircuito:} se produce contacto entre electrodo y pieza; se utiliza para soldar chapas finas.
+	\item \textbf{MIG/MAG pulsada:} permite un mayor control de la transferencia.
+\end{itemize}
+
+\subsubsection{Regulación y estabilidad del arco}
+El objetivo de la regulación es mantener la estabilidad del arco ante variaciones de su longitud. La presentación distingue:
+\begin{itemize}
+	\item \textbf{Arco autorregulado:} la alimentación del hilo se mantiene a velocidad constante y la interacción entre fuente y arco tiende a recuperar las condiciones de trabajo.
+	\item \textbf{Arco controlado:} la alimentación del hilo se regula
+	      electrónicamente mediante un lazo cerrado; el avance depende de la tensión
+	      medida.
+\end{itemize}
+
+\subsubsection{Equipamiento MIG/MAG}
+El equipo incluye una pistola (con refrigeración), una unidad de alimentación del hilo y el suministro de gas protector. Para MIG se utiliza gas inerte (argón o helio); para MAG, gas activo ($\mathrm{CO_2}$). En arco autorregulado, la alimentación del hilo se realiza a velocidad constante; en arco controlado, se regula electrónicamente.
+
+% =====================================================================
+\section{Procesos de arco protegido por polvo decapante}
+% =====================================================================
+
+\subsection{Soldadura manual con electrodo recubierto (SMAW)}
+El electrodo consumible se utiliza como material de aportación y se suministra manualmente en forma de varilla revestida. El revestimiento se funde y genera escoria y gases que protegen la soldadura de la atmósfera.
+
+\textbf{Características principales:}
+\begin{itemize}
+	\item Presenta bajas tasas de deposición y no está pensado para
+	      automatización.
+	\item Es un proceso muy versátil, adecuado para soldadura en distintas posiciones.
+	\item Permite trabajar con una amplia variedad de materiales soldables.
+	\item En el cordón pueden identificarse el metal base, el arco, el cráter, la escoria, la pantalla de gases y el cordón de soldadura.
+\end{itemize}
+
+\subsection{Soldadura por arco sumergido (SAW)}
+El electrodo consumible se suministra automáticamente en forma de hilo continuo no revestido desde un carrete. Delante del baño fundido se deposita un material decapante en polvo. Al fundirse, este material genera escoria y gases que protegen la soldadura de la atmósfera.
+
+La escoria también protege el baño del enfriamiento, disminuyendo la velocidad de enfriamiento y favoreciendo cordones de gran calidad metalúrgica.
+
+\textbf{Aplicaciones indicadas:}
+\begin{itemize}
+	\item Soldaduras con gran penetración en el material base.
+	\item Unión de grandes chapas de acero y de espesores elevados.
+	\item Materiales base de composición variada.
+\end{itemize}
+
+% =====================================================================
+\section{Procesos de resistencia eléctrica}
+% =====================================================================
+
+Estos procesos obtienen la energía para soldar mediante el \textbf{efecto Joule}: se hace pasar corriente eléctrica entre dos elementos metálicos en contacto. Los electrodos concentran la corriente y generan la presión necesaria.
+
+El calentamiento produce una fusión parcial (como en puntos o pernos) o
+continua, seguida de una solidificación rápida de la unión.
+
+\textbf{Características principales:}
+\begin{itemize}
+	\item Son procesos de muy alta productividad.
+	\item No requieren material de aportación ni sustancias protectoras.
+	\item Las superficies que se van a unir deben estar limpias.
+	\item La presentación caracteriza la calidad metalúrgica de las uniones como relativamente baja.
+\end{itemize}
+
+\textbf{Variantes mostradas:}
+\begin{itemize}
+	\item \textbf{Soldadura por puntos:} los electrodos aplican presión e intensidad en zonas localizadas para formar puntos de unión.
+	\item \textbf{Soldadura por resistencia continua:} permite generar una unión continua a lo largo de la zona de contacto.
+	\item \textbf{Soldadura de pernos:} une un perno o elemento similar a una superficie metálica mediante resistencia eléctrica.
+	\item \textbf{Soldadura por resistencia de elementos:} variante ilustrada en
+	      la presentación dentro de esta familia.
+\end{itemize}
+
+% =====================================================================
+\section{Ejemplos de aplicabilidad industrial}
+% =====================================================================
+
+\subsection{Aplicaciones TIG}
+La presentación muestra dos ejemplos:
+\begin{itemize}
+	\item \textbf{Recipiente para airbag de automóvil:} soldadura circunferencial
+	      de dos partes de aleación de aluminio EN AW-6060 (AlMgSi), espesor de
+	      pared de
+	      0.5 mm, velocidad de 1 m/min, helio como gas protector y corriente
+	      continua.
+	\item \textbf{Componente de aleación Al Mg 4.5 Mn:} espesor de pared de 5.2 mm
+	      y velocidad de soldadura de 0.4 m/min, con mezcla de protección Argón He 11. Se
+	      utiliza TIG robotizado, típico de industrias nuclear y aeroespacial.
+\end{itemize}
+
+\subsection{Aplicación MIG}
+Se presenta la unión entre el pilar C y el techo de un automóvil Jaguar XK. Las piezas son de aluminio, la soldadura queda a la vista y el proceso se realiza mediante robot. La longitud indicada de la soldadura es de 150 mm; posteriormente, el cordón puede pulirse y prepararse para pintura.
+
+\subsection{Aplicaciones SAW}
+\begin{itemize}
+	\item Armado automático de perfiles soldados tipo doble T, con longitudes de soldadura superiores a 500 mm.
+	\item Soldadura automática de chapas de acero del forro exterior de un buque.
+	\item Fabricación de recipientes a presión: se muestra un ejemplo con chapa de
+	      165 mm de espesor y 62 pasadas de soldadura automática.
+\end{itemize}
+
+% =====================================================================
+\section{Comparación de los principales procesos}
+% =====================================================================
+
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{center}
+	\begin{tabularx}{0.98\linewidth}{>{\bfseries\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X}
+		\toprule
+		Proceso        & Electrodo y protección                                                          & Características destacadas                                                                     \\
+		\midrule
+		Oxiacetilénica & Aporte por separado; llama de combustión.                                       & Manual; control limitado del calor; soldadura de baja responsabilidad.                         \\
+		TIG            & Tungsteno no consumible; gas inerte (Ar, He); varilla aparte si se requiere.    & Alta calidad; focalización del calor; manual o robotizada.                                     \\
+		MIG            & Hilo consumible continuo; gas inerte (Ar, He).                                  & Aplicable a aceros de
+		alta aleación y aleaciones de Al, Cu y Ni.
+		\\
+		MAG            & Hilo consumible continuo; gas activo (CO$_2$).
+		               & Aceros al carbono y de baja aleación; mayor penetración, con mayor riesgo de
+		defectos.                                                                                                                                                                                         \\
+		SMAW           & Varilla consumible revestida; protección por escoria y gases del revestimiento. & Manual, versátil y apta para distintas posiciones; baja deposición.                            \\
+		SAW            & Hilo consumible continuo; polvo decapante, escoria y gases.                     & Automático; gran penetración y aplicación en chapas gruesas.                                   \\
+		Resistencia    & No se indica aporte; no requiere protección externa.                            & Efecto Joule; alta productividad; superficies limpias; calidad metalúrgica relativamente baja. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+\normalsize
+
+% =====================================================================
+\section{Preguntas de repaso}
+% =====================================================================
+
+Las siguientes preguntas corresponden al cuestionario de la presentación.
+Conviene poder responderlas comparando los procesos y justificando la elección
+de cada método:
+\begin{enumerate}
+	\item ¿Por qué la soldadura TIG proporciona uniones de mejor calidad metalúrgica que la soldadura oxiacetilénica?
+	\item ¿Por qué la soldadura TIG utiliza tungsteno para el material del electrodo?
+	\item ¿Por qué la soldadura TIG no resulta económica para la unión de chapas
+	      de gran espesor?
+	\item ¿Por qué en el caso de arco controlado en soldadura MIG es necesario un
+	      lazo de control para el avance del hilo de aportación?
+	\item ¿Por qué una menor velocidad de enfriamiento del baño fundido es
+	      adecuada para obtener uniones de mayor calidad metalúrgica?
+	\item ¿Por qué la soldadura por puntos se utiliza ampliamente en la industria del automóvil?
+	\item ¿Existen otros procesos industriales de soldadura en los que el aporte de energía se realice por un medio distinto de los citados en este tema?
+\end{enumerate}
+
+\begin{defi}[Conceptos que deben reconocerse aunque la presentación no les asigne una fórmula]
+	\begin{itemize}
+		\item \textbf{Efecto Joule:} principio de calentamiento utilizado en la soldadura por resistencia eléctrica al hacer pasar corriente entre elementos metálicos en contacto.
+		\item \textbf{Longitud del arco:} distancia entre el electrodo y la pieza; su variación modifica la característica del arco y puede afectar la estabilidad.
+		\item \textbf{Polaridad directa e inversa:} determinan cómo se distribuye el calor entre electrodo y pieza y, por tanto, influyen en la penetración y en el ancho del baño.
+	\end{itemize}
+\end{defi}
+
+\end{document}

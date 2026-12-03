@@ -640,7 +640,8 @@ mecanizado}}
 		\Delta\theta=\theta_m-\theta_f
 	\]
 	\begin{itemize}
-		\item $\theta_m$: ángulo impuesto por la matriz durante el doblado (grados o radianes).
+		\item $\theta_m$: ángulo impuesto por la matriz durante el doblado (grados o
+		      radianes).
 		\item $\theta_f$: ángulo final de la pieza después de descargarla.
 		\item $\Delta\theta$: recuperación elástica angular.
 		\item $R_i$, $R_f$: radios interiores inicial y final (mm o m).
@@ -655,7 +656,8 @@ mecanizado}}
 	\]
 	\begin{itemize}
 		\item $F_{\mathrm{bend}}$: fuerza máxima de doblado (N).
-		\item $k_{bf}$: factor de geometría de la matriz; el ejercicio adopta $1.33$ para una matriz en V libre.
+		\item $k_{bf}$: factor de geometría de la matriz; el ejercicio adopta $1.33$
+		      para una matriz en V libre.
 		\item $UTS$: resistencia última a la tracción del material (Pa o N/mm$^2$).
 		\item $W$: ancho de la chapa (m o mm).
 		\item $t$: espesor de la chapa (m o mm).
@@ -725,7 +727,8 @@ mecanizado}}
 	orientativo.
 \end{formu}
 
-\begin{formu}[15. Fuerza máxima de embutido -- expresión de Siebel y Beisswenger]
+\begin{formu}[15. Fuerza máxima de embutido -- expresión de Siebel y
+		Beisswenger]
 	\[
 		F_{\max}=\pi D_f\,t\,UTS
 		\left(\frac{D_0}{D_f}-0.7\right)
@@ -777,7 +780,709 @@ mecanizado}}
 	\end{itemize}
 \end{formu}
 
-\section{Semana 12: }
+\section{Semana 13: Fundición}
 
+\begin{formu}[1. Teorema de Bernoulli]
+	\[
+		h_1+\frac{p_1}{\rho}+\frac{v_1^2}{2g}+F_1
+		=h_2+\frac{p_2}{\rho}+\frac{v_2^2}{2g}+F_2
+	\]
+	\begin{itemize}
+		\item $h_1,h_2$: altura piezometrica en los puntos 1 y 2 (cm, según la
+		      convención de la diapositiva).
+		\item $p_1,p_2$: presión del líquido en los puntos 1 y 2 (la diapositiva
+		      indica N/cm$^2$).
+		\item $\rho$: densidad del líquido (g/cm$^3$).
+		\item $v_1,v_2$: velocidad del flujo en los puntos 1 y 2 (cm/s).
+		\item $g$: aceleración de la gravedad (cm/s$^2$; en el ejemplo se usa 981
+		      cm/s$^2$).
+		\item $F_1,F_2$: pérdida piezometrica debida a la fricción en los puntos
+		      considerados (cm).
+	\end{itemize}
+	La diapositiva escribe los terminos de presión como $p/\rho$; en la forma
+	usual de Bernoulli expresada como altura de carga, ese termino se escribe
+	$p/(\rho g)$.
+\end{formu}
+
+\begin{formu}[2. Velocidad de salida del metal (forma simplificada de
+		Bernoulli)]
+	\[
+		v=\sqrt{2gh}
+	\]
+	\begin{itemize}
+		\item $v$: velocidad del metal en el punto de salida o base del bebedero
+		      (cm/s).
+		\item $g$: aceleración de la gravedad (cm/s$^2$).
+		\item $h$: altura de metal disponible o altura piezometrica (cm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[3. Ley de continuidad y gasto volumétrico]
+	\[
+		Q=v_1A_1=v_2A_2 \qquad\qquad Q=vA
+	\]
+	\begin{itemize}
+		\item $Q$: gasto o caudal volumétrico (cm$^3$/s).
+		\item $v_1,v_2$: velocidades medias del metal en las secciones 1 y 2 (cm/s).
+		\item $A_1,A_2$: áreas transversales del flujo en las secciones 1 y 2
+		      (cm$^2$).
+		\item $v$: velocidad media del metal en la sección considerada (cm/s).
+		\item $A$: área transversal de esa sección (cm$^2$).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[4. Tiempo de llenado del molde]
+	\[
+		T_{MF}=\frac{V}{Q}
+	\]
+	\begin{itemize}
+		\item $T_{MF}$: tiempo necesario para llenar el molde (s).
+		\item $V$: volumen de la cavidad que debe llenarse (cm$^3$).
+		\item $Q$: gasto volumétrico de metal que entra al molde (cm$^3$/s).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[5. Regla de Chvorinov: tiempo total de solidificación]
+	\[
+		T_{TS}=C_m\left(\frac{V}{A}\right)^n
+	\]
+	\begin{itemize}
+		\item $T_{TS}$: tiempo total de solidificación (min, en la presentación).
+		\item $C_m$: constante del molde; depende de las condiciones térmicas del
+		      molde y del metal. Sus unidades dependen de $n$ y del sistema de
+		      unidades.
+		\item $V$: volumen de la pieza fundida (cm$^3$).
+		\item $A$: área superficial de la pieza que intercambia calor con el molde
+		      (cm$^2$).
+		\item $n$: exponente empírico; la presentación indica que generalmente se
+		      acepta $n=2$.
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[6. Volumen y área superficial de un prisma rectangular]
+	\[
+		V=LWH \qquad\qquad A=2(LW+LH+WH)
+	\]
+	\begin{itemize}
+		\item $V$: volumen de la pieza (cm$^3$).
+		\item $A$: área superficial total del prisma (cm$^2$).
+		\item $L$: longitud (cm).
+		\item $W$: ancho (cm).
+		\item $H$: altura o espesor (cm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[7. Volumen y área superficial de una mazarota cilíndrica]
+	\small
+	\[
+		V=\frac{\pi D^2H}{4}
+		\qquad\qquad
+		A=\pi DH+\frac{\pi D^2}{2}
+	\]
+	\begin{itemize}
+		\item $V$: volumen de la mazarota cilíndrica (cm$^3$).
+		\item $A$: área lateral mas las dos bases de la mazarota (cm$^2$).
+		\item $D$: diámetro de la mazarota (cm).
+		\item $H$: altura de la mazarota (cm).
+	\end{itemize}
+	Si $D=H$, entonces $V/A=D/6$.
+\end{formu}
+
+\section{Ejercicios propuestos}
+
+\subsection{Forja, extrusi\'on y trefilado}
+
+\begin{formu}[1. Presi\'on promedio de forja en deformaci\'on plana con
+		fricci\'on]
+	\[
+		\lambda=\frac{2\mu a}{h}
+		\qquad\qquad
+		\overline{p}=\frac{\sigma_0}{\lambda}\left(e^{\lambda}-1\right)
+		\qquad\qquad
+		P=\overline{p}\,A_p
+		\qquad\qquad
+		w_f=w_0\frac{h_0}{h_f},\quad a=\frac{w_f}{2}
+	\]
+	\begin{itemize}[nosep]
+		\item $\lambda$: par\'ametro adimensional que representa el efecto de la
+		      fricci\'on y la geometr\'ia.
+		\item $\mu$: coeficiente de fricci\'on entre la pieza y las herramientas
+		      (adimensional).
+		\item $a$: semiancho de la placa en la direcci\'on de flujo del material (m
+		      o mm).
+		\item $h$: altura o espesor instant\'aneo de la pieza (misma unidad que
+		      $a$).
+		\item $\overline{p}$: presi\'on promedio de forja (Pa o MPa).
+		\item $\sigma_0$: esfuerzo de cedencia del material para la condici\'on
+		      evaluada, inicial o final (Pa o MPa).
+		\item $P$: carga total de forja (N).
+		\item $A_p$: \'area proyectada de contacto de la pieza (m$^2$ o mm$^2$).
+	\end{itemize}
+	Para calcular la carga al inicio y al final, se eval\'uan $a$, $h$ y $\sigma_0$
+	con las dimensiones y el esfuerzo de cedencia correspondientes a cada estado.
+\end{formu}
+
+\begin{formu}[2. Presi\'on de forja en placa con presi\'on lateral y fricci\'on por factor $m$]
+	\[
+		\overline{p}=\frac{2Y}{\sqrt{3}}
+		\left[
+			1+\frac{p_L}{2Y/\sqrt{3}}+\frac{m a}{4h}
+			\right]
+		\qquad\qquad
+		P=\overline{p}\,(2aL)
+	\]
+	\begin{itemize}[nosep]
+		\item $\overline{p}$: presi\'on promedio requerida para la forja (MPa).
+		\item $Y$: esfuerzo de cedencia unidireccional del material (MPa).
+		\item $p_L$: presi\'on lateral aplicada sobre las aristas longitudinales
+		      (MPa).
+		\item $m$: factor de fricci\'on o factor de corte empleado en el ejercicio (adimensional).
+		\item $a$: semiancho final de la placa (mm).
+		\item $h$: espesor final de la placa (mm).
+		\item $L$: longitud del extremo deformado (mm).
+		\item $2aL$: \ area proyectada final (mm$^2$).
+		\item $P$: carga de forja (N); si $\overline{p}$ est\'a en MPa y el \ area en mm$^2$, el resultado queda en N.
+	\end{itemize}
+	La expresi\'on $2Y/\sqrt{3}$ es el esfuerzo de cedencia equivalente para la
+	condici\'on de deformaci\'on plana utilizada en este ejercicio.
+\end{formu}
+
+\begin{formu}[3. Esfuerzo de cedencia promedio en trefilado con ley de Hollomon]
+	\[
+		\varepsilon=2\ln\left(\frac{R_1}{R_f}\right)
+		\qquad\qquad
+		\overline{\sigma}=\frac{K\varepsilon^n}{n+1}
+	\]
+	\begin{itemize}[nosep]
+		\item $\varepsilon$: deformaci\'on real de trefilado (adimensional).
+		\item $R_1$: radio inicial del alambre (mm).
+		\item $R_f$: radio final del alambre (mm).
+		\item $\overline{\sigma}$: esfuerzo de cedencia promedio durante la
+		      deformaci\'on (MPa).
+		\item $K$: coeficiente de resistencia del material en la ley de Hollomon (MPa).
+		\item $n$: exponente de endurecimiento por deformaci\'on (adimensional).
+	\end{itemize}
+	La relaci\'on es equivalente a $\varepsilon=\ln(A_1/A_f)$ para una secci\'on
+	circular, porque $A=\pi R^2$.
+\end{formu}
+
+\begin{formu}[4. Factor de forma de una secci\'on extruida]
+	\[
+		k_x=0.98+0.02\left(\frac{C_x}{C_c}\right)^{2.25}
+	\]
+	\begin{itemize}[nosep]
+		\item $k_x$: factor de forma de la secci\'on extruida (adimensional).
+		\item $C_x$: per\'imetro de la secci\'on extruida (mm).
+		\item $C_c$: per\'imetro del c\'irculo de igual \ area que la secci\'on extruida (mm).
+	\end{itemize}
+	Para obtener el per\'imetro equivalente: $D_{eq}=\sqrt{4A_f/\pi}$ y
+	$C_c=\pi D_{eq}$, donde $A_f$ es el \ area transversal final (mm$^2$).
+\end{formu}
+
+\subsection{Corte, doblado y embutido de chapa}
+
+\begin{formu}[5. Holgura y dimensiones de punz\'on y matriz para corte exterior]
+	\[
+		c=0.075\,t
+		\qquad\qquad
+		D_{\mathrm{matriz}}=D_{\mathrm{disco}}
+		\qquad\qquad
+		D_{\text{punzón}}=D_{\mathrm{disco}}-2c
+	\]
+	\begin{itemize}[nosep]
+		\item $c$: holgura radial o por lado entre punz\'on y matriz (mm).
+		\item $t$: espesor de la chapa (mm).
+		\item $D_{\mathrm{matriz}}$: di\'ametro de la abertura de la matriz (mm).
+		\item $D_{\text{punzón}}$: di\'ametro del punz\'on (mm).
+		\item $D_{\mathrm{disco}}$: di\'ametro nominal del disco que se desea obtener (mm).
+	\end{itemize}
+	Estas relaciones corresponden al corte exterior o \textit{blanking}: la matriz
+	define el tama\~no nominal del disco y el punz\'on es menor en dos holguras.
+\end{formu}
+
+\begin{formu}[6. Fuerza de corte de un disco circular]
+	\[
+		L_c=\pi D
+		\qquad\qquad
+		F_c=\tau_u L_c t
+	\]
+	\begin{itemize}[nosep]
+		\item $L_c$: longitud total del contorno cortado (mm).
+		\item $D$: di\'ametro del contorno de corte (mm).
+		\item $F_c$: fuerza m\'axima de corte (N).
+		\item $\tau_u$: resistencia al corte o cizalladura del material (MPa = N/mm$^2$).
+		\item $t$: espesor de la chapa (mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[7. Relaci\'on de embutido, reducci\'on y fuerza m\'axima]
+	\[
+		DR=\frac{D_0}{D_p}
+		\qquad\qquad
+		r=\frac{D_0-D_p}{D_0}
+	\]
+	\[
+		F_m=UTS\,\pi D_p t\left(\frac{D_0}{D_p}-0.7\right)
+	\]
+	\begin{itemize}[nosep]
+		\item $DR$: relaci\'on de embutido o \textit{drawing ratio} (adimensional).
+		\item $r$: reducci\'on de embutido (adimensional; multiplicar por 100 para porcentaje).
+		\item $D_0$: di\'ametro inicial del disco o \textit{blank} (mm).
+		\item $D_p$: di\'ametro del punz\'on o di\'ametro nominal de la copa (mm).
+		\item $F_m$: fuerza m\'axima estimada de embutido (N).
+		\item $UTS$: resistencia \'ultima a la tracci\'on del material (MPa = N/mm$^2$).
+		\item $t$: espesor de la chapa (mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[8. Fuerza del pisador para evitar el arrugamiento de la brida]
+	\[
+		F_h=0.015\,\sigma_y\,\pi
+		\left[D_0^2-\left(D_p+2.2t+2R_m\right)^2\right]
+	\]
+	\begin{itemize}[nosep]
+		\item $F_h$: fuerza total requerida del pisador (N).
+		\item $\sigma_y$: esfuerzo de cedencia del material (MPa = N/mm$^2$).
+		\item $D_0$: di\'ametro inicial del disco (mm).
+		\item $D_p$: di\'ametro del punz\'on (mm).
+		\item $t$: espesor de la chapa (mm).
+		\item $R_m$: radio de la esquina de la matriz (mm).
+	\end{itemize}
+	La expresi\'on corresponde a la f\'ormula emp\'irica utilizada en el ejercicio
+	de embutido. Se deben introducir todas las dimensiones en la misma unidad.
+\end{formu}
+
+\begin{formu}[9. Desarrollo de chapa doblada: longitud o allowance del doblez]
+	\[
+		A_b=\frac{\theta}{360^\circ}\,2\pi\left(R+K_{ba}t\right)
+		\qquad\qquad
+		L_{\mathrm{blank}}=L_1+A_b+L_2
+	\]
+	Para la fuerza de doblado en matriz en V:
+	\[
+		F_{\mathrm{dob}}=\frac{K_{bf}\,UTS\,W\,t^2}{D}
+	\]
+	\begin{itemize}[nosep]
+		\item $A_b$: longitud de arco o allowance correspondiente al doblez (mm).
+		\item $\theta$: \'angulo de doblado o cambio de direcci\'on (grados).
+		\item $R$: radio interior del doblez (mm).
+		\item $K_{ba}$: factor de posici\'on de la l\'inea neutra; en el ejercicio se adopta $0.33$ (adimensional).
+		\item $t$: espesor de la chapa (mm).
+		\item $L_{\mathrm{blank}}$: longitud inicial desarrollada de la chapa (mm).
+		\item $L_1,L_2$: tramos rectos exteriores a ambos lados del doblez (mm).
+	\end{itemize}
+\end{formu}
+
+\subsection{Soldadura: resistencia de juntas y dimensionamiento de cordones}
+
+\begin{formu}[10. Carga admisible en soldadura a tope con penetraci\'on completa]
+	\[
+		A=b\,t
+		\qquad\qquad
+		F_{\mathrm{adm}}=A\,\sigma_{\mathrm{adm}}
+	\]
+	\begin{itemize}[nosep]
+		\item $A$: \'area transversal resistente de la placa (mm$^2$ o cm$^2$).
+		\item $b$: ancho de la placa (misma unidad de longitud que $t$).
+		\item $t$: espesor de la placa (misma unidad de longitud que $b$).
+		\item $F_{\mathrm{adm}}$: carga axial admisible (N o kgf, seg\'un las unidades usadas).
+		\item $\sigma_{\mathrm{adm}}$: esfuerzo admisible de tracci\'on (MPa o kgf/cm$^2$).
+	\end{itemize}
+	La f\'ormula se aplica al caso de penetraci\'on completa (CJP) descrito en el
+	ejercicio, donde la uni\'on puede desarrollar la capacidad del material base.
+\end{formu}
+
+\begin{formu}[11. Costura a tope inclinada: longitud y esfuerzos sobre el plano]
+	\[
+		l=\frac{b}{\sin\theta}
+		\qquad
+		\sigma_n=\frac{F\cos^2\theta}{a b}
+		\qquad
+		\tau=\frac{F\sin\theta\cos\theta}{a b}
+	\]
+	\[
+		\sigma_{\mathrm{comp}}=\frac{1}{2}
+		\left(\sigma_n+\sqrt{\sigma_n^2+4\tau^2}\right)
+	\]
+	Para $\theta=45^\circ$: $\sigma_n=\tau=F/(2ab)$ y
+	$\sigma_{\mathrm{comp}}=1.618\,F/(2ab)$.
+	\begin{itemize}[nosep]
+		\item $l$: longitud real de la costura inclinada (mm).
+		\item $b$: ancho proyectado de la placa (mm).
+		\item $\theta$: inclinaci\'on de la costura respecto al eje de la barra (grados).
+		\item $F$: fuerza axial aplicada (N o kgf).
+		\item $a$: espesor de la placa (mm).
+		\item $\sigma_n$: esfuerzo normal sobre el plano inclinado (MPa o
+		      kgf/mm$^2$).
+		\item $\tau$: esfuerzo cortante sobre el plano inclinado (misma unidad que $\sigma_n$).
+		\item $\sigma_{\mathrm{comp}}$: esfuerzo comparativo simplificado usado en el ejercicio (misma unidad de esfuerzo).
+	\end{itemize}
+	Para el criterio del ejercicio se compara $\sigma_{\mathrm{comp}}$ con el
+	esfuerzo admisible indicado para el material base.
+\end{formu}
+
+\begin{formu}[12. Soldadura de filete: garganta efectiva y esfuerzo cortante]
+	\[
+		a=0.707\,c
+		\qquad\qquad
+		A_g=n_w\,a\,l
+		\qquad\qquad
+		\tau=\frac{P}{A_g}
+	\]
+	\[
+		\tau_{\mathrm{adm}}=0.4\,\sigma_{\mathrm{mat}}
+		\qquad\qquad
+		\text{Verificaci\'on: }\tau\leq\tau_{\mathrm{adm}}
+	\]
+	\begin{itemize}[nosep]
+		\item $a$: garganta efectiva del cord\'on de filete (mm).
+		\item $c$: cateto o tama\~no del cord\'on (mm).
+		\item $A_g$: \'area total resistente de garganta (mm$^2$).
+		\item $n_w$: n\'umero de cordones que comparten la carga.
+		\item $l$: longitud de cada cord\'on (mm).
+		\item $P$: fuerza aplicada a la uni\'on (N).
+		\item $\tau$: esfuerzo cortante medio en la garganta (MPa = N/mm$^2$).
+		\item $\tau_{\mathrm{adm}}$: esfuerzo cortante admisible (MPa).
+		\item $\sigma_{\mathrm{mat}}$: resistencia de referencia del metal depositado o del electrodo (MPa).
+	\end{itemize}
+	Para un solo cord\'on, $n_w=1$. En el ejercicio del electrodo E70 se utiliza
+	$\sigma_{\mathrm{mat}}=482$ MPa.
+\end{formu}
+
+\begin{formu}[13. Conversi\'on de resistencia AWS de electrodos]
+	\[
+		1\;\mathrm{ksi}=6.895\;\mathrm{MPa}
+		\qquad\qquad
+		F_{\mathrm{dep}}=(\text{valor en ksi})(6.895)
+	\]
+	\begin{itemize}[nosep]
+		\item $F_{\mathrm{dep}}$: resistencia \'ultima del metal depositado (MPa).
+		\item $\mathrm{ksi}$: kilolibra por pulgada cuadrada, unidad de esfuerzo.
+	\end{itemize}
+	Valores tabulados en el documento de ejercicios: E60xx = 62 ksi $\approx$ 427 MPa;
+	E70xx = 70 ksi $\approx$ 482 MPa; E80xx = 80 ksi $\approx$ 551 MPa.
+	La variante E7018 se identifica en el ejercicio por su revestimiento b\'asico
+	de bajo hidr\'ogeno y su buena tenacidad.
+\end{formu}
+
+\begin{formu}[14. Soldadura a tope con penetraci\'on parcial]
+	\[
+		a_{\mathrm{ef}}=d_{\mathrm{prep}}-2\;\mathrm{mm}
+		\qquad\qquad
+		A_{\mathrm{ef}}=a_{\mathrm{ef}}\,l
+		\qquad\qquad
+		F_{\mathrm{adm}}=A_{\mathrm{ef}}\,\sigma_{\mathrm{adm}}
+	\]
+	\begin{itemize}[nosep]
+		\item $a_{\mathrm{ef}}$: garganta o espesor efectivo de la soldadura (mm).
+		\item $d_{\mathrm{prep}}$: profundidad de preparaci\'on del bisel (mm).
+		\item $A_{\mathrm{ef}}$: \'area efectiva resistente (mm$^2$).
+		\item $l$: longitud de soldadura (mm).
+		\item $F_{\mathrm{adm}}$: carga admisible (N).
+		\item $\sigma_{\mathrm{adm}}$: esfuerzo admisible del material de aporte (MPa).
+	\end{itemize}
+	La reducci\'on de 2 mm corresponde al criterio de Eurocode 3 citado en el
+	enunciado del ejercicio, salvo que ensayos justifiquen otro valor.
+\end{formu}
+
+\begin{formu}[15. Longitud de cordones para conectar un perfil angular a tracci\'on]
+	\[
+		P_n=F_yA_g
+		\qquad\qquad
+		P_u=\phi_bP_n
+	\]
+	\[
+		a=0.707w
+		\qquad
+		q_w=\phi_w(0.60F_{EXX})\,a\,(1\;\mathrm{in})
+		\qquad
+		L_{\mathrm{total}}=\frac{P_u}{q_w}
+	\]
+	Distribuci\'on de la carga entre dos cordones, por equilibrio de momentos:
+	\[
+		P_1d=P_ue
+		\qquad
+		P_2=P_u-P_1
+		\qquad
+		L_1=\frac{P_1}{q_w}
+		\qquad
+		L_2=\frac{P_2}{q_w}
+	\]
+	\begin{itemize}[nosep]
+		\item $P_n$: resistencia nominal a tracci\'on del perfil (kip o N).
+		\item $F_y$: esfuerzo de fluencia del acero del perfil (ksi o MPa).
+		\item $A_g$: \'area bruta de la secci\'on del perfil (in$^2$ o mm$^2$).
+		\item $P_u$: carga de dise\~no a tracci\'on (kip o N).
+		\item $\phi_b$: factor de resistencia del perfil; el ejercicio usa $0.9$.
+		\item $a$: garganta efectiva del filete (in).
+		\item $w$: cateto o tama\~no del filete (in).
+		\item $F_{EXX}$: resistencia nominal del metal de aporte (ksi).
+		\item $\phi_w$: factor de resistencia de la soldadura; el ejercicio usa
+		      $0.75$.
+		\item $q_w$: capacidad de la soldadura por unidad de longitud (kip/in).
+		\item $L_{\mathrm{total}}$: longitud total requerida de soldadura (in).
+		\item $P_1,P_2$: porciones de la carga asignadas al cord\'on corto y largo (kip).
+		\item $d$: separaci\'on entre los cordones (in); $e$: excentricidad de la carga respecto al cord\'on de referencia (in).
+		\item $L_1,L_2$: longitudes requeridas de los dos cordones (in).
+	\end{itemize}
+	Se deben usar unidades compatibles: $F_{EXX}$ en ksi y longitudes en pulgadas
+	producen una capacidad $q_w$ en kip/in.
+\end{formu}
+
+\subsection{Laminado}
+
+\begin{formu}[16. Condici\'on de mordida por fricci\'on]
+	\[
+		\Delta h=h_0-h_f
+		\qquad\qquad
+		\Delta h_{\max}=\mu^2R
+		\qquad\qquad
+		\text{La mordida es posible si }\Delta h\leq\mu^2R
+	\]
+	\begin{itemize}[nosep]
+		\item $\Delta h$: reducci\'on de espesor en una pasada (mm).
+		\item $h_0$: espesor inicial de la banda (mm).
+		\item $h_f$: espesor final de la banda (mm).
+		\item $\Delta h_{\max}$: reducci\'on m\'axima que permite la fricci\'on (mm).
+		\item $\mu$: coeficiente de fricci\'on entre rodillo y material (adimensional).
+		\item $R$: radio de los rodillos (mm).
+	\end{itemize}
+\end{formu}
+
+\begin{formu}[17. Esfuerzo promedio, longitud de contacto y fuerza de laminado]
+	\[
+		\varepsilon=\ln\left(\frac{h_0}{h_f}\right)
+		\qquad\qquad
+		\overline{Y}_f=\frac{K\varepsilon^n}{n+1}
+	\]
+	\[
+		L_c\approx\sqrt{R\,\Delta h}
+		\qquad\qquad
+		F_r\approx\overline{Y}_f\,W\,L_c
+	\]
+	\begin{itemize}[nosep]
+		\item $\varepsilon$: deformaci\'on real en el espesor (adimensional).
+		\item $h_0,h_f$: espesores inicial y final (mm).
+		\item $\overline{Y}_f$: esfuerzo de fluencia promedio durante el laminado (MPa).
+		\item $K$: coeficiente de resistencia de la curva de fluencia (MPa).
+		\item $n$: exponente de endurecimiento por deformaci\'on (adimensional).
+		\item $L_c$: longitud aproximada de contacto entre rodillo y banda (mm).
+		\item $R$: radio del rodillo (mm); $\Delta h=h_0-h_f$ (mm).
+		\item $F_r$: fuerza de laminado (N).
+		\item $W$: ancho de la banda (mm).
+	\end{itemize}
+	Con $\overline{Y}_f$ en MPa y $W L_c$ en mm$^2$, la fuerza se obtiene en N.
+\end{formu}
+
+\begin{formu}[18. Par motor y potencia de laminado]
+	\[
+		T_r\approx\frac{F_rL_c}{2}
+		\qquad\qquad
+		\omega=\frac{2\pi N}{60}
+		\qquad\qquad
+		P_{\mathrm{tot}}=2T_r\omega
+		\qquad\qquad
+		HP=\frac{P_{\mathrm{tot}}}{746}
+	\]
+	\begin{itemize}[nosep]
+		\item $T_r$: par aproximado en cada rodillo (N$\cdot$m); para usar esta unidad, expresar $L_c$ en m.
+		\item $F_r$: fuerza de laminado (N).
+		\item $L_c$: longitud de contacto (m).
+		\item $\omega$: velocidad angular de cada rodillo (rad/s).
+		\item $N$: velocidad de giro de los rodillos (rev/min).
+		\item $P_{\mathrm{tot}}$: potencia mec\'anica total de los dos rodillos (W).
+		\item $HP$: potencia en caballos de fuerza (1 hp $\approx$ 746 W).
+	\end{itemize}
+	La expresi\'on supone dos rodillos accionados con el mismo par aproximado.
+\end{formu}
+
+\subsection{Trabajo de deformaci\'on en forja}
+
+\begin{formu}[19. Carga real de forja de un tocho cil\'indrico]
+	\[
+		\varepsilon=\ln\left(\frac{h_0}{h_f}\right)
+		\qquad
+		D_f=D_0\sqrt{\frac{h_0}{h_f}}
+		\qquad
+		A_f=\frac{\pi D_f^2}{4}
+	\]
+	\[
+		\overline{\sigma}=\frac{K\varepsilon^n}{n+1}
+		\qquad\qquad
+		F_{\mathrm{real}}=\frac{\overline{\sigma}A_f}{\eta}
+	\]
+	\begin{itemize}[nosep]
+		\item $\varepsilon$: deformaci\'on real de compresi\'on (adimensional).
+		\item $h_0,h_f$: alturas inicial y final del tocho (mm).
+		\item $D_0,D_f$: di\'ametros inicial y final del tocho (mm), por conservaci\'on de volumen.
+		\item $A_f$: \ area proyectada final del tocho (mm$^2$).
+		\item $\overline{\sigma}$: esfuerzo de cedencia promedio del material (MPa).
+		\item $K$: coeficiente de resistencia de Hollomon (MPa).
+		\item $n$: exponente de endurecimiento (adimensional).
+		\item $\eta$: eficiencia del proceso o del equipo (adimensional, entre 0 y 1).
+		\item $F_{\mathrm{real}}$: carga real requerida (N, si $\overline{\sigma}$ est\'a en MPa y $A_f$ en mm$^2$).
+	\end{itemize}
+	La expresi\'on supone deformaci\'on uniforme y no incluye una correcci\'on
+	adicional por fricci\'on.
+\end{formu}
+
+\begin{formu}[20. Carga real al final de la forja de una placa en deformaci\'on plana]
+	\[
+		\overline{\sigma}_{dp}=\frac{2}{\sqrt{3}}\,
+		\frac{K\varepsilon^n}{n+1}
+		\qquad\qquad
+		F_{\mathrm{real}}=\frac{\overline{\sigma}_{dp}A_f}{\eta}
+	\]
+	\begin{itemize}[nosep]
+		\item $\overline{\sigma}_{dp}$: esfuerzo de cedencia promedio equivalente en
+		      deformaci\'on plana (MPa).
+		\item $K$: coeficiente de resistencia del material (MPa).
+		\item $\varepsilon$: deformaci\'on real final, calculada con $\ln(h_0/h_f)$ (adimensional).
+		\item $n$: exponente de endurecimiento por deformaci\'on (adimensional).
+		\item $A_f$: \ area proyectada final sobre la que act\'ua la prensa (mm$^2$).
+		\item $\eta$: eficiencia del proceso (adimensional).
+		\item $F_{\mathrm{real}}$: carga real al final del proceso (N).
+	\end{itemize}
+	Para una placa de volumen constante y una dimensi\'on transversal fija,
+	$A_f=V/h_f$, donde $V$ es el volumen inicial (mm$^3$) y $h_f$ el espesor
+	final (mm).
+\end{formu}
+
+\begin{formu}[21. Trabajo o energ\'ia de deformaci\'on para una ley de Hollomon]
+	\[
+		\sigma=K\varepsilon^n
+		\qquad\qquad
+		W=V\int_0^{\varepsilon_f}\sigma\,d\varepsilon
+		=\frac{K V}{n+1}\,\varepsilon_f^{n+1}
+	\]
+	Para el modelo simplificado de deformaci\'on plana usado en el formulario:
+	\[
+		W_{dp}=\frac{2}{\sqrt{3}}\,
+		\frac{K V}{n+1}\,\varepsilon_f^{n+1}
+		\qquad\qquad
+		W_{\mathrm{entrada}}=\frac{W_{dp}}{\eta}
+	\]
+	\begin{itemize}[nosep]
+		\item $W$ o $W_{dp}$: trabajo o energ\'ia pl\'astica de deformaci\'on (J).
+		\item $V$: volumen de material deformado (m$^3$ si el esfuerzo est\'a en Pa; mm$^3$ si est\'a en N/mm$^2$, convirtiendo N$\cdot$mm a J).
+		\item $K$: coeficiente de resistencia del material (Pa o MPa).
+		\item $n$: exponente de endurecimiento (adimensional).
+		\item $\varepsilon_f$: deformaci\'on real final (adimensional).
+	\end{itemize}
+	La segunda expresi\'on incorpora el factor $2/\sqrt{3}$ de deformaci\'on
+	plana. Se trata del trabajo pl\'astico idealizado; si se requiere incluir
+	fricci\'on o eficiencia de m\'aquina, deben considerarse aparte seg\'un el
+	modelo indicado en el enunciado.
+\end{formu}
+
+\subsection{Combusti\'on oxiacetil\'enica y gases en cilindros}
+
+\begin{formu}[22. Combusti\'on estequiom\'etrica del acetileno]
+	\[
+		\mathrm{C_2H_2}+\frac{5}{2}\,\mathrm{O_2}
+		\longrightarrow 2\,\mathrm{CO_2}+\mathrm{H_2O}
+	\]
+	\[
+		\left(\frac{n_{\mathrm{C_2H_2}}}{n_{\mathrm{O_2}}}\right)_{\!est}
+		=\frac{1}{2.5}=0.40
+		\qquad\qquad
+		\left(\frac{m_{\mathrm{C_2H_2}}}{m_{\mathrm{O_2}}}\right)_{\!est}
+		=\frac{26}{2.5(32)}\approx0.325
+	\]
+	\begin{itemize}[nosep]
+		\item $n_{\mathrm{C_2H_2}}$: cantidad de sustancia de acetileno (mol).
+		\item $n_{\mathrm{O_2}}$: cantidad de sustancia de ox\'igeno (mol).
+		\item $m_{\mathrm{C_2H_2}}$: masa de acetileno (kg o g).
+		\item $m_{\mathrm{O_2}}$: masa de ox\'igeno (kg o g).
+	\end{itemize}
+	La relaci\'on molar tambi\'en es una relaci\'on volum\'etrica para gases a la
+	misma temperatura y presi\'on. La relaci\'on m\'asica combustible/oxidante
+	utiliza las masas molares $M_{\mathrm{C_2H_2}}\approx26$ g/mol y
+	$M_{\mathrm{O_2}}=32$ g/mol.
+\end{formu}
+
+\begin{formu}[23. Masa de gas en un cilindro: ecuaci\'on de gas ideal]
+	\[
+		n=\frac{PV}{RT}
+		\qquad\qquad
+		m=nM=\frac{PVM}{RT}
+	\]
+	Para comparar cu\'al cilindro se agota primero, si ambos gases se encuentran a
+	la misma temperatura:
+	\[
+		\frac{n_1}{n_2}=\frac{P_1V_1}{P_2V_2}
+	\]
+	\begin{itemize}[nosep]
+		\item $n$: cantidad de sustancia del gas (mol).
+		\item $P$: presi\'on absoluta del gas (Pa o bar, usando $R$ compatible).
+		\item $V$: volumen interno del cilindro (m$^3$ o L, usando $R$ compatible).
+		\item $R$: constante universal de los gases; $8.314$ J/(mol$\cdot$K) en SI.
+		\item $T$: temperatura absoluta del gas (K).
+		\item $m$: masa del gas (kg o g).
+		\item $M$: masa molar del gas (kg/mol o g/mol).
+	\end{itemize}
+	El enunciado proporciona presi\'on y volumen, pero no temperatura. Por tanto,
+	para calcular una masa absoluta se debe conocer o asumir expl\'icitamente $T$;
+	la comparaci\'on de cantidades entre cilindros a igual temperatura puede
+	realizarse directamente con $PV$.
+\end{formu}
+
+\subsection{Fundici\'on: comparaci\'on de solidificaci\'on y dise\~no de mazarotas}
+
+\begin{formu}[24. Regla de Chvorinov para comparar moldes y tiempos]
+	\[
+		T_s=C_m\left(\frac{V}{A}\right)^2
+		\qquad\qquad
+		\frac{V}{A}=\sqrt{\frac{T_s}{C_m}}
+	\]
+	\[
+		\%\,\text{reducci\'on del tiempo}
+		=\frac{T_{s,1}-T_{s,2}}{T_{s,1}}\times100
+	\]
+	\begin{itemize}[nosep]
+		\item $T_s$: tiempo total de solidificaci\'on (min).
+		\item $C_m$: constante del molde (min/cm$^2$ cuando $n=2$ y $V/A$ se expresa
+		      en cm).
+		\item $V$: volumen de la pieza fundida (cm$^3$).
+		\item $A$: \'area superficial de enfriamiento de la pieza (cm$^2$).
+		\item $V/A$: m\'odulo de solidificaci\'on (cm).
+		\item $T_{s,1}$: tiempo del proceso de referencia, por ejemplo molde de arena (min).
+		\item $T_{s,2}$: tiempo del proceso alternativo, por ejemplo coquilla (min).
+	\end{itemize}
+	Para escoger el proceso seg\'un el tiempo de ciclo, comprobar que el tiempo de
+	solidificaci\'on calculado no supere el tiempo disponible por pieza.
+\end{formu}
+
+\begin{formu}[25. M\'odulo requerido de una mazarota que solidifica m\'as tarde]
+	\[
+		T_r=(1+\delta)T_p
+		\qquad\qquad
+		\left(\frac{V}{A}\right)_r
+		=\sqrt{1+\delta}\left(\frac{V}{A}\right)_p
+	\]
+	Para una mazarota cil\'indrica con $D=H$ y el \ area geom\'etrica usado en los
+	ejercicios:
+	\[
+		V=\frac{\pi D^2H}{4}
+		\qquad
+		A=\pi DH+\frac{\pi D^2}{2}
+		\qquad
+		\frac{V}{A}=\frac{D}{6}
+		\qquad
+		D=H=6\left(\frac{V}{A}\right)_r
+	\]
+	\begin{itemize}[nosep]
+		\item $T_r$: tiempo de solidificaci\'on de la mazarota (min).
+		\item $T_p$: tiempo de solidificaci\'on de la pieza principal (min).
+		\item $\delta$: fracci\'on de solidificaci\'on tard\'ia deseada; por ejemplo, $0.30$ para 30\% y $0.25$ para 25\%.
+		\item $(V/A)_r$: m\'odulo de solidificaci\'on requerido para la mazarota
+		      (cm).
+		\item $(V/A)_p$: m\'odulo de solidificaci\'on de la pieza principal (cm).
+		\item $V$: volumen de la mazarota (cm$^3$).
+		\item $A$: \'area superficial de la mazarota considerada para la solidificaci\'on (cm$^2$).
+		\item $D$: di\'ametro de la mazarota cil\'indrica (cm).
+		\item $H$: altura de la mazarota (cm).
+	\end{itemize}
+\end{formu}
 
 \end{document}
